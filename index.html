@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İnformatika.exe — imtahana hazırlıq saytı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e14; --panel:#10161f; --panel2:#141c27; --line:#223042; --text:#e2ecf7; --mute:#9bb0c6; --inset:#0c121b;
+  --blk:#0f1c2b; --blkline:#2b4560;
+  --green:#2bff88; --cyan:#33c8ff; --amber:#ffc83d; --red:#ff6b6b; --pink:#ff5fc8;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace; --sans:'Inter',system-ui,sans-serif;
+}
+[data-theme=violet]{--green:#b794ff;--cyan:#e0a8ff}
+[data-theme=sky]{--green:#4fd8ff;--cyan:#6ea8ff}
+[data-mode=light]{--bg:#f3f6fb;--panel:#ffffff;--panel2:#e8eef7;--line:#c5d3e5;--text:#14202e;--mute:#44586f;--inset:#eef3fa;--blk:#e8f0fa;--blkline:#8ea8c6;--amber:#9a4a05;--red:#b91c1c;--green:#15803d;--cyan:#0369a1}
+[data-mode=light][data-theme=violet]{--green:#6d28d9;--cyan:#7c3aed}
+[data-mode=light][data-theme=sky]{--green:#0369a1;--cyan:#0284c7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;font-size:18px;
+  background-image:linear-gradient(rgba(56,189,248,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.035) 1px,transparent 1px);
+  background-size:36px 36px}
+a{color:var(--cyan)}
+code,.mono{font-family:var(--mono)}
+code{background:var(--inset);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:.88em;color:var(--green)}
+
+/* taskbar */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav .logo{font-family:var(--mono);font-weight:800;color:var(--green);white-space:nowrap;margin-right:8px}
+nav a{font-family:var(--mono);font-size:14.5px;color:var(--mute);text-decoration:none;white-space:nowrap;padding:5px 10px;border:1px solid transparent;border-radius:6px}
+nav a:hover{color:var(--text)}
+nav a.on{color:var(--green);border-color:var(--line);background:var(--panel)}
+
+main{max-width:980px;margin:0 auto;padding:0 14px 60px}
+
+/* hero */
+.hero{padding:44px 0 22px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--mute)}
+.bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.bar i:nth-child(1){background:#f87171}.bar i:nth-child(2){background:#fbbf24}.bar i:nth-child(3){background:#4ade80}
+.bar span{margin-left:8px}
+.term .body{padding:18px 18px 22px;font-family:var(--mono);font-size:16px}
+.term .body .ln{min-height:1.6em;white-space:pre-wrap}
+.ok{color:var(--green)}.dim{color:var(--mute)}.cy{color:var(--cyan)}.am{color:var(--amber)}
+.cursor{display:inline-block;width:9px;height:1.05em;background:var(--green);vertical-align:-2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+h1{font-family:var(--mono);font-size:clamp(30px,7vw,52px);line-height:1.1;margin:26px 0 10px;font-weight:800;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--green)}
+.lead{color:var(--mute);max-width:640px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 14px;font-family:var(--mono)}
+.stat b{display:block;color:var(--cyan);font-size:22px}
+.stat span{font-size:13.5px;color:var(--mute)}
+
+/* sections */
+section{margin-top:44px}
+.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.sh .n{font-family:var(--mono);color:var(--green);font-size:13px}
+h2{font-family:var(--mono);font-size:clamp(20px,4.5vw,28px);font-weight:800}
+h3{font-family:var(--mono);font-size:17px;color:var(--cyan);margin:18px 0 8px}
+p{margin:8px 0}
+ul{margin:6px 0 6px 20px}
+li{margin:3px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tag{font-family:var(--mono);font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute);display:inline-block}
+.note{border-left:3px solid var(--amber);background:color-mix(in srgb,var(--amber) 9%,transparent);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:16.5px}
+.formula{font-family:var(--mono);background:var(--inset);border:1px dashed color-mix(in srgb,var(--green) 45%,transparent);color:var(--green);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:16px;overflow-x:auto;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:16.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel2);font-family:var(--mono);font-size:14.5px;color:var(--cyan)}
+.scroll{overflow-x:auto}
+
+/* tools */
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+.tool .tb{padding:16px}
+label{display:block;font-family:var(--mono);font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select{width:100%;background:var(--inset);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 10px;font-family:var(--mono);font-size:17px}
+input:focus,select:focus{outline:2px solid var(--cyan);outline-offset:0}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:10px}
+.out{font-family:var(--mono);background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:6px;font-size:16px;overflow-x:auto}
+.out b{color:var(--green)}
+.err{color:var(--red)}
+button{font-family:var(--mono);cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:15.5px}
+button:hover{border-color:var(--green);color:var(--green)}
+
+/* arch svg */
+.arch{width:100%;height:auto;display:block}
+.blk rect{fill:var(--blk);stroke:var(--blkline);stroke-width:1.5;transition:.15s}
+.blk text{fill:var(--text);font-family:var(--mono);font-size:15px;pointer-events:none}
+.blk .sub{fill:var(--mute);font-size:12px}
+.blk{cursor:pointer}
+.blk:hover rect,.blk.sel rect{stroke:var(--green);fill:color-mix(in srgb,var(--green) 16%,var(--blk))}
+.zone{fill:none;stroke:var(--blkline);stroke-dasharray:5 5;stroke-width:1.3}
+.zlab{fill:var(--mute);font-family:var(--mono);font-size:13px}
+.bus{stroke:var(--cyan);stroke-width:2.5}
+.flow{stroke:var(--green);stroke-width:2;stroke-dasharray:6 6;animation:dash 1s linear infinite;fill:none}
+@keyframes dash{to{stroke-dashoffset:-12}}
+#archinfo{min-height:96px}
+#archinfo h4{font-family:var(--mono);color:var(--green);margin-bottom:4px}
+
+/* timeline */
+.gens{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.gen{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--g);border-radius:10px;padding:12px}
+.gen b{font-family:var(--mono);color:var(--g);font-size:22px;display:block}
+.gen small{display:block;color:var(--mute);font-family:var(--mono);margin-bottom:6px}
+.gen p{font-size:15.5px;margin:4px 0}
+
+/* flow shapes */
+.shapes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.shape{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px}
+.shape svg{width:100%;height:56px}
+.shape svg *{fill:none;stroke:var(--cyan);stroke-width:2}
+
+/* quiz */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.q .t{font-weight:600;margin-bottom:8px}
+.q .opts{display:grid;gap:6px}
+.q button{text-align:left;width:100%}
+.q button.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+.q button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.q .exp{display:none;margin-top:8px;font-size:16px;color:var(--mute)}
+.q.done .exp{display:block}
+.score{position:sticky;bottom:10px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:var(--panel2);border:1px solid var(--green);border-radius:10px;padding:10px 14px;font-family:var(--mono)}
+
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+.view{display:none}.view.on{display:block}
+.ctl{margin-left:auto;display:flex;align-items:center;gap:8px;padding-left:10px}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}
+.dot.on{border-color:var(--text)}
+.dot[data-t=green]{background:#2bff88}.dot[data-t=violet]{background:#b794ff}.dot[data-t=sky]{background:#4fd8ff}
+#mode{padding:4px 10px;font-size:14px}
+.topic{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0;color:var(--text);font-family:var(--sans)}
+.topic:hover{border-color:var(--green)}
+.topic .num{font-family:var(--mono);font-weight:800;font-size:22px;color:var(--green);min-width:38px}
+.topic b{display:block;font-family:var(--mono);font-size:18px}
+.topic span{color:var(--mute);font-size:15.5px;line-height:1.4;display:block}
+.topic .go{margin-left:auto;color:var(--green);font-family:var(--mono);font-size:22px}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
+.win .wbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.win .wbar i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.win .wbar i:nth-child(1){background:#f87171}.win .wbar i:nth-child(2){background:#fbbf24}.win .wbar i:nth-child(3){background:#4ade80}
+.win .wbar span{font-family:var(--mono);font-size:14px;color:var(--mute);margin-left:6px}
+.win .wbody{padding:6px 16px 22px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip.on{border-color:var(--green);color:var(--green)}
+.hero .by{font-family:var(--mono);color:var(--cyan);margin-top:10px}
+
+.figs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}
+.fig{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.fig svg{width:100%;height:auto;display:block}
+.fig b{display:block;font-family:var(--mono);font-size:15px;color:var(--green);margin-top:6px}
+.fig small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.fig .s{stroke:var(--green);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .c{stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .f{fill:color-mix(in srgb,var(--green) 18%,transparent);stroke:var(--green);stroke-width:2.2}
+.fig .d{fill:var(--green);stroke:none}
+.fig .tx{fill:var(--text);font-family:var(--mono);font-size:11px;stroke:none}
+.big{width:100%;height:auto;display:block}
+
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.keys button{padding:12px 4px;text-align:center;font-size:17px}
+.keys button.u{color:var(--cyan)}
+.keys button.eq{background:color-mix(in srgb,var(--green) 22%,transparent);border-color:var(--green);color:var(--green)}
+@media (max-width:420px){.keys{grid-template-columns:repeat(4,1fr)}}
+
+.oldn{border:1px solid var(--line);border-left:4px solid var(--amber);background:color-mix(in srgb,var(--amber) 8%,transparent);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:16px;line-height:1.55}
+.oldn.chk{border-left-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 8%,transparent)}
+.lb{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.5px;padding:1px 8px;border-radius:99px;background:var(--amber);color:#1a1200;margin-right:6px}
+.oldn.chk .lb{background:var(--cyan);color:#001018}
+.lb.nw{background:var(--green);color:#04130a}
+
+/* vivid accents + logo */
+.logo svg{width:26px;height:26px;vertical-align:-7px;margin-right:6px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--green) 70%,transparent))}
+nav .logo{font-size:16px;text-shadow:0 0 12px color-mix(in srgb,var(--green) 55%,transparent)}
+nav a.on{background:color-mix(in srgb,var(--green) 18%,var(--panel));color:var(--green);border-color:var(--green)}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.12}
+h1 em{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-logo{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.hero-logo svg{width:84px;height:84px;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--green) 60%,transparent))}
+.sh h2{border-bottom:3px solid var(--green);padding-bottom:6px;display:inline-block}
+.sh .n{background:var(--green);color:#04130a;padding:2px 9px;border-radius:6px;font-weight:800}
+h3{border-left:4px solid var(--cyan);padding-left:10px}
+.topic{--ac:var(--green);border-left:6px solid var(--ac);background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 14%,var(--panel)),var(--panel) 55%)}
+.topic:nth-of-type(5n+2){--ac:var(--cyan)}.topic:nth-of-type(5n+3){--ac:var(--amber)}.topic:nth-of-type(5n+4){--ac:var(--pink)}.topic:nth-of-type(5n+5){--ac:#a78bfa}
+.topic .num{color:#04130a;background:var(--ac);border-radius:10px;min-width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.topic .go{color:var(--ac)}
+.topic:hover{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 6px 22px color-mix(in srgb,var(--ac) 30%,transparent);transform:translateY(-1px)}
+.topic b{color:var(--ac)}
+
+.stat b{color:var(--green);text-shadow:0 0 14px color-mix(in srgb,var(--green) 50%,transparent)}
+button:not(.topic):not(.chip):not(.dot){border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+[data-mode=light] .sh .n,[data-mode=light] .topic .num{color:#fff}
+[data-mode=light] .topic{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 12%,#fff),#fff 55%)}
+[data-mode=light] .topic b{color:var(--text)}
+[data-mode=light]{--pink:#be185d}
+[data-mode=light] .topic:nth-of-type(5n+3){--ac:#b45309}
+
+/* bold colourful blocks everywhere */
+.card,.fig,.stat,.tool,.note,.oldn{--ac:var(--green)}
+.card:nth-child(5n+2),.fig:nth-child(5n+2),.stat:nth-child(5n+2){--ac:var(--cyan)}
+.card:nth-child(5n+3),.fig:nth-child(5n+3),.stat:nth-child(5n+3){--ac:var(--amber)}
+.card:nth-child(5n+4),.fig:nth-child(5n+4),.stat:nth-child(5n+4){--ac:var(--pink)}
+.card:nth-child(5n+5),.fig:nth-child(5n+5),.stat:nth-child(5n+5){--ac:#a78bfa}
+.card,.fig,.stat{border:1px solid color-mix(in srgb,var(--ac) 40%,var(--line));border-left:6px solid var(--ac);border-top:1px solid color-mix(in srgb,var(--ac) 40%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 14%,var(--panel)),var(--panel) 60%)}
+.card{padding:16px 18px;font-size:17px;font-weight:500}
+.card>b:first-child,.card b.ok{display:block;color:var(--ac);font-family:var(--mono);font-size:18.5px;font-weight:800;margin-bottom:4px}
+.fig b{color:var(--ac)}
+.stat b{color:var(--ac);text-shadow:none}
+.note{border-left-width:6px;font-weight:500;background:linear-gradient(90deg,color-mix(in srgb,var(--amber) 20%,transparent),transparent 70%)}
+.oldn{border-left-width:6px;font-weight:500}
+.formula{border-width:2px;font-weight:700}
+.tool{border:2px solid color-mix(in srgb,var(--green) 55%,var(--line));box-shadow:0 4px 20px color-mix(in srgb,var(--green) 18%,transparent)}
+.tool .bar{background:linear-gradient(90deg,color-mix(in srgb,var(--green) 28%,var(--panel2)),var(--panel2));color:var(--text);font-weight:700}
+th{background:color-mix(in srgb,var(--cyan) 22%,var(--panel2));font-weight:800}
+td b,li b,p b{font-weight:800}
+.view p,.view li,.view td{font-weight:500}
+.q button{font-weight:600;border-width:2px}
+/* white background: dark, strong text */
+[data-mode=light]{--text:#050b14;--mute:#26384e;--line:#9db4cf;--panel:#ffffff;--panel2:#dfe9f6;--inset:#e6eef9;--pink:#be185d;--green:#0b7a37;--cyan:#075985}
+[data-mode=light][data-theme=violet]{--green:#5b21b6;--cyan:#6d28d9}
+[data-mode=light][data-theme=sky]{--green:#075985;--cyan:#1d4ed8}
+[data-mode=light] .view p,[data-mode=light] .view li,[data-mode=light] .view td,[data-mode=light] .topic span{color:#050b14;font-weight:600}
+[data-mode=light] .card,[data-mode=light] .fig,[data-mode=light] .stat{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 16%,#fff),#fff 65%);border-color:color-mix(in srgb,var(--ac) 55%,#9db4cf)}
+[data-mode=light] .topic{border-color:color-mix(in srgb,var(--ac) 55%,#9db4cf)}
+[data-mode=light] .topic b{color:#050b14;font-weight:800}
+[data-mode=light] .card>b:first-child,[data-mode=light] .card b.ok{color:color-mix(in srgb,var(--ac) 80%,#000)}
+[data-mode=light] .lb{color:#000}
+[data-mode=light] h1,[data-mode=light] h2{color:#000}
+[data-mode=light] .dim{color:#26384e}
+
+/* cards stand out from page background */
+.card,.fig,.stat,.topic{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 30%,var(--panel)) 0%,color-mix(in srgb,var(--ac) 12%,var(--panel)) 100%);box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent)}
+.tool .tb{background:color-mix(in srgb,var(--green) 8%,var(--panel))}
+[data-mode=light] body,[data-mode=light]{--bg:#dde6f2}
+[data-mode=light] .card,[data-mode=light] .fig,[data-mode=light] .stat,[data-mode=light] .topic{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 28%,#fff) 0%,color-mix(in srgb,var(--ac) 10%,#fff) 100%);box-shadow:0 5px 14px rgba(20,40,70,.22),0 0 0 1px color-mix(in srgb,var(--ac) 50%,transparent)}
+[data-mode=light] .tool,[data-mode=light] .term{box-shadow:0 5px 14px rgba(20,40,70,.22)}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="34" rx="5" fill="color-mix(in srgb,var(--green) 14%,transparent)" stroke="var(--green)" stroke-width="3.5"/><path d="M16 20l8 6-8 6" fill="none" stroke="var(--cyan)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 33h11" stroke="var(--amber)" stroke-width="3.5" stroke-linecap="round"/><path d="M26 42v8M38 42v8M18 54h28" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round"/></svg>informatika.exe</span>
+  <a href="#home">Ana səhifə</a>
+  <a href="#info">İnformasiya</a>
+  <a href="#say">Say sistemləri</a>
+  <a href="#ehm">EHM</a>
+  <a href="#sistem">Sistem quruluşu</a>
+  <a href="#alq">Alqoritm</a>
+  <a href="#pt">Proqram</a>
+  <a href="#os">Əməliyyat sistemi</a>
+  <a href="#word">Word</a>
+  <a href="#excel">Excel</a>
+  <a href="#vb">Verilənlər bazası</a>
+  <a href="#qrafika">Qrafika</a>
+  <a href="#sebeke">Şəbəkə</a>
+  <a href="#internet">İnternet</a>
+  <a href="#ehokumet">E-hökumət</a>
+  <a href="#duzumler">Düsturlar</a>
+  <a href="#test">Test</a>
+  <span class="ctl"><button class="dot" data-t="green" aria-label="Yaşıl"></button><button class="dot" data-t="violet" aria-label="Bənövşəyi"></button><button class="dot" data-t="sky" aria-label="Açıq mavi"></button><button id="mode" type="button" aria-label="Açıq və tünd rejim">☀</button></span>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero view on" id="home">
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span>boot.sh — informatika</span></div>
+    <div class="body" id="boot" aria-live="off"></div>
+  </div>
+  <div class="hero-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="34" rx="5" fill="color-mix(in srgb,var(--green) 14%,transparent)" stroke="var(--green)" stroke-width="3.5"/><path d="M16 20l8 6-8 6" fill="none" stroke="var(--cyan)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 33h11" stroke="var(--amber)" stroke-width="3.5" stroke-linecap="round"/><path d="M26 42v8M38 42v8M18 54h28" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+  <h1>İnformatika <em>imtahana</em> hazırlıq</h1>
+  <p class="lead">İnformatika üzrə imtahana hazırlıq: qısa izahlar, kompüterin sistem quruluşu sxemi, düsturlar, hesablayıcılar və öz-özünü yoxlama testi. Mövzunu seç, o ayrıca pəncərədə açılacaq.</p>
+  <div class="stats">
+    <div class="stat"><b>10</b><span>mövzu bölməsi</span></div>
+    <div class="stat"><b>4</b><span>interaktiv alət</span></div>
+    <div class="stat"><b id="qn">0</b><span>test sualı</span></div>
+  </div>
+  <h3 style="margin-top:28px">Mövzular</h3>
+  <p class="dim" style="font-size:15px"><span class="lb">KÖHNƏ</span> kitabdakı köhnəlmiş və ya sadələşdirilmiş yer, <span class="lb nw">TƏZƏ</span> bu gün necədir, <span class="lb" style="background:var(--cyan);color:#001018">YOXLA</span> rəsmi mənbədən yoxlanmalıdır. Test üçün kitabın cavabını bil.</p>
+  <div id="topics"></div>
+</div>
+
+<!-- 1 İNFORMASİYA -->
+<section id="info" class="view" data-sec>
+  <div class="sh"><span class="n">01</span><h2>İnformatika və informasiya</h2></div>
+  <p><b>İnformatika</b> sözü “informasiya” və “avtomatika” sözlərinin birləşməsindən yaranıb. Ingilisdilli ölkələrdə eyni sahəni <i>Computer Science</i> adlandırırlar. Elm informasiyanı və onun emal proseslərini öyrənir.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Hardware</h3><p>Aparat təminatı: monitor, prosessor, siçan, printer və digər qurğular.</p></div>
+    <div class="card"><h3>Software</h3><p>Proqram təminatı: kompüterdəki bütün proqramlar və yeniləri hazırlamaq.</p></div>
+    <div class="card"><h3>Brainware</h3><p>Alqoritm təminatı: məsələnin həlli üçün əmrlər ardıcıllığı.</p></div>
+  </div>
+
+  <h3>İnformasiyanın xassələri</h3>
+  <div class="scroll"><table>
+    <tr><th>Xassə</th><th>Mənası</th></tr>
+    <tr><td>Tamlıq</td><td>Obyekt haqqında lazım olan hər şeyi əhatə etməsi</td></tr>
+    <tr><td>Dəqiqlik</td><td>Qeyri-müəyyən olmaması</td></tr>
+    <tr><td>Faydalılıq / Qiymətlilik</td><td>İstifadəçi üçün lazım olması</td></tr>
+    <tr><td>Anlaşıqlıq</td><td>Başa düşülən formada olması</td></tr>
+    <tr><td>Obyektivlik</td><td>Şəxsi fikirdən asılı olmayaraq həqiqəti əks etdirməsi</td></tr>
+    <tr><td>Etibarlılıq</td><td>Həqiqəti əks etdirdiyinə görə inanılan olması</td></tr>
+    <tr><td>Aktuallıq</td><td>Cari zamana uyğunluğu</td></tr>
+    <tr><td>Adekvatlıq</td><td>Qoyulan məqsəd və vəzifələrə cavab vermə dərəcəsi</td></tr>
+    <tr><td>Təzəlik</td><td>Köhnəlməməsi</td></tr>
+  </table></div>
+
+  <h3>Növlər və formalar</h3>
+  <ul>
+    <li>Hiss orqanlarına görə: vizual, audio, dad, qoxu, taktil.</li>
+    <li>İnformatik baxımdan: mətn, ədədi, audio, qrafik, məntiqi, video, multimedia, radiodalğalar.</li>
+    <li>Forma: <b>analoq</b> (kəsilməz) və <b>rəqəmsal</b> (diskret). Kompüter yalnız rəqəmlərlə, daha dəqiq desək 0 və 1 ilə işləyir.</li>
+    <li>Verilənin tipləri: hesabi, mətn, məntiqi (True=1, False=0), göstərici.</li>
+    <li>Əsas proseslər: toplama, saxlama, emal, ötürmə.</li>
+  </ul>
+
+  <h3>Ölçü vahidləri</h3>
+  <div class="scroll"><table>
+    <tr><th>Vahid</th><th>Bayt ilə</th><th>2-nin qüvvəsi</th></tr>
+    <tr><td>1 bayt</td><td>1 = 8 bit</td><td>2<sup>0</sup> bayt</td></tr>
+    <tr><td>1 Kbayt</td><td>1024</td><td>2<sup>10</sup> bayt</td></tr>
+    <tr><td>1 Mbayt</td><td>1024 Kb</td><td>2<sup>20</sup> bayt</td></tr>
+    <tr><td>1 Gbayt</td><td>1024 Mb</td><td>2<sup>30</sup> bayt</td></tr>
+    <tr><td>1 Tbayt</td><td>1024 Gb</td><td>2<sup>40</sup> bayt</td></tr>
+    <tr><td>1 Pbayt</td><td>1024 Tb</td><td>2<sup>50</sup> bayt</td></tr>
+  </table></div>
+  <div class="note"><b>Qayda:</b> böyükdən kiçiyə keçəndə <b>vurulur</b>, kiçikdən böyüyə keçəndə <b>bölünür</b>. Bayt ↔ bit arasında vuruq 1024 yox, <b>8</b>-dir.</div>
+
+  <h3>Simvolların kodlaşdırılması</h3>
+  <p><b>ASCII</b> sistemində 256 kod var və hər simvol 1 bayt (8 bit) yer tutur. <b>Unicode</b> (imtahan proqramına görə) hər simvola 2 bayt ayırır, 65536 kodla dünyanın əlifbalarını əhatə edir. Boşluq da simvoldur. Məsələdə kodlaşdırma adı çəkilməyibsə, 1 simvol = 1 bayt götürülür.</p>
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> Kitabda ASCII-də 256 kod və Unicode-da hər simvol üçün 2 bayt göstərilir. Bu, imtahan hesablamalarının qaydasıdır.<br><span class="lb nw">TƏZƏ</span> Standart ASCII 128 koddur (7 bit, 8-ci bit genişləndirmə üçün). Unicode isə dəyişən uzunluqludur: UTF-8 simvola görə 1–4 bayt tutur. Bu gün veb və proqramların çoxu UTF-8 işlədir.</div>
+
+  <div class="tool"><div class="bar"><i></i><i></i><i></i><span>bayt_cevirici.exe</span></div><div class="tb">
+    <div class="row">
+      <div><label for="bv">Qiymət</label><input id="bv" type="text" inputmode="decimal" value="4"></div>
+      <div><label for="bf">Haradan</label><select id="bf"></select></div>
+      <div><label for="bt">Hara</label><select id="bt"></select></div>
+    </div>
+    <div class="out" id="bout"></div>
+  </div></div>
+
+  
+  <div class="tool"><div class="bar"><i></i><i></i><i></i><span>bit_bayt_klaviatura.exe</span></div><div class="tb">
+    <label for="kx">İfadə yaz (məs. 4Mb-10Kb, 2^23 bit, 3Gb/1024)</label>
+    <input id="kx" type="text" value="4Mb-10Kb" autocapitalize="off" spellcheck="false">
+    <div class="keys" id="keys"></div>
+    <div class="out" id="kxout"></div>
+  </div></div>
+
+  <div class="tool"><div class="bar"><i></i><i></i><i></i><span>metn_hecmi.exe</span></div><div class="tb">
+    <div class="row">
+      <div><label for="tp">Səhifə sayı</label><input id="tp" type="number" min="0" value="3"></div>
+      <div><label for="ts">Sətir sayı</label><input id="ts" type="number" min="0" value="25"></div>
+      <div><label for="tc">Sətirdə simvol</label><input id="tc" type="number" min="0" value="60"></div>
+      <div><label for="te">Kodlaşdırma</label>
+        <select id="te"><option value="1">ASCII (1 bayt)</option><option value="2">Unicode (2 bayt)</option><option value="0.125">1 bit</option><option value="custom">Şərti əlifba (N simvol)</option></select></div>
+      <div id="tnw" style="display:none"><label for="tn">Əlifbada simvol sayı N</label><input id="tn" type="number" min="2" value="64"></div>
+    </div>
+    <div class="out" id="tout"></div>
+  </div></div>
+</section>
+
+<!-- 2 SAY SİSTEMLƏRİ -->
+<section id="say" class="view" data-sec>
+  <div class="sh"><span class="n">02</span><h2>Say sistemləri</h2></div>
+  <p>Say sistemi ədədin rəqəmlərlə yazılış qaydasıdır. <b>Mövqeli</b> sistemdə rəqəmin qiyməti yerindən asılıdır (onluq: 111-də üç ədəd 1 fərqli qiymətlidir). <b>Mövqesiz</b> sistemdə asılı deyil (Roma rəqəmləri: III). İmtahan proqramında mövqeli sistemlər var.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Əsaslar</h3>
+      <ul><li><b>İkilik:</b> 0, 1</li><li><b>Səkkizlik:</b> 0–7</li><li><b>Onluq:</b> 0–9</li><li><b>Onaltılıq:</b> 0–9 və A=10, B=11, C=12, D=13, E=14, F=15</li></ul></div>
+    <div class="card"><h3>İki istiqamət</h3>
+      <p><b>Onluqdan digərinə:</b> əsasa bölürük, qalıqları <i>sondan əvvələ</i> (aşağıdan yuxarı) yazırıq.</p>
+      <p><b>Digərindən onluğa:</b> rəqəmləri sağdan sola 0-dan nömrələyib hər birini əsasın uyğun qüvvətinə vurur və toplayırıq.</p></div>
+  </div>
+  <div class="formula">25₁₀ → ikilik: 25:2=12 (1) · 12:2=6 (0) · 6:2=3 (0) · 3:2=1 (1) · 1:2=0 (1) ⇒ 11001₂</div>
+  <div class="formula">11001₂ = 1·2⁴ + 1·2³ + 0·2² + 0·2¹ + 1·2⁰ = 16+8+0+0+1 = 25₁₀</div>
+  <div class="note">İki qeyri-onluq sistem arasında çevirmə: əvvəl onluğa, sonra tələb olunan sistemə. Həmçinin a⁰ = 1, a¹ = a.</div>
+
+  <div class="tool"><div class="bar"><i></i><i></i><i></i><span>say_sistemi.exe</span></div><div class="tb">
+    <div class="row">
+      <div><label for="nv">Ədəd</label><input id="nv" type="text" value="25" autocapitalize="characters" spellcheck="false"></div>
+      <div><label for="nf">Əsası</label><select id="nf"><option value="2">2 (ikilik)</option><option value="8">8 (səkkizlik)</option><option value="10" selected>10 (onluq)</option><option value="16">16 (onaltılıq)</option></select></div>
+      <div><label for="nt">Hansına</label><select id="nt"><option value="2" selected>2 (ikilik)</option><option value="8">8 (səkkizlik)</option><option value="10">10 (onluq)</option><option value="16">16 (onaltılıq)</option></select></div>
+    </div>
+    <div class="out" id="nout"></div>
+  </div></div>
+</section>
+
+<!-- 3 EHM -->
+<section id="ehm" class="view" data-sec>
+  <div class="sh"><span class="n">03</span><h2>EHM-in inkişafı</h2></div>
+  <p>Proqramla idarə olunan ilk universal kompüter <b>ENIAC</b> 1946-cı ildə ABŞ-da yaradılıb (elektron lampalar, təxminən 28 ton, 140 kVt enerji). Nəzəri əsası <b>Con fon Neyman</b>, Q. Qoldsteyn və A. Beris vermişlər. Proqramlaşdırmanın nəzəri əsaslarını verən <b>Ada Lavleys</b> dünyanın ilk proqramçısı sayılır, o, Çarlz Bebbicin analitik maşını üzərində işləyib.</p>
+  <div class="gens" style="margin-top:12px">
+    <div class="gen" style="--g:#f87171"><b>1</b><small>Elektron lampalar</small><p>Böyük ölçü, kiçik yaddaş</p><p>~10 min əməliyyat/san</p></div>
+    <div class="gen" style="--g:#fbbf24"><b>2</b><small>Tranzistor, diod</small><p>Maqnit lenti, alqoritmik dillər</p><p>~yüzlərlə min əməl./san</p></div>
+    <div class="gen" style="--g:#4ade80"><b>3</b><small>İnteqral sxemlər</small><p>Maqnit diskləri, əməliyyat sistemi, multiproqram</p><p>~on milyonlarla əməl./san</p></div>
+    <div class="gen" style="--g:#38bdf8"><b>4</b><small>BİS və ÇBİS</small><p>Fərdi kompüterlər (PC)</p></div>
+    <div class="gen" style="--g:#f472b6"><b>5</b><small>Süni intellekt</small><p>Bu günün və gələcəyin kompüterləri</p></div>
+  </div>
+  <h3>Təsvirlərlə nəsillər</h3><div class="figs"><div class="fig"><svg viewBox="0 0 120 90" role="img" aria-label="Perfokart və dişli"><rect class="f" x="14" y="22" width="62" height="44" rx="3"/><path class="s" d="M14 34 l8 -8"/><rect class="s" x="22" y="36" width="5" height="7"/><rect class="s" x="31" y="43" width="5" height="7"/><rect class="s" x="40" y="50" width="5" height="7"/><rect class="s" x="49" y="41" width="5" height="7"/><rect class="s" x="58" y="48" width="5" height="7"/><rect class="s" x="67" y="39" width="5" height="7"/><circle class="c" cx="92" cy="40" r="13"/><circle class="c" cx="92" cy="40" r="5"/><path class="c" d="M92 24v-5M92 56v5M76 40h-5M108 40h5M80.7 28.7l-3.5-3.5M103.3 51.3l3.5 3.5M103.3 28.7l3.5-3.5M80.7 51.3l-3.5 3.5"/></svg><b>Perfokart və dişli</b><small>Bebbic, Ada Lavleys (1830-cu illər)</small></div><div class="fig"><svg viewBox="0 0 120 90" role="img" aria-label="Elektron lampa"><path class="f" d="M45 62 V30 a15 15 0 0 1 30 0 V62 z"/><rect class="s" x="42" y="62" width="36" height="9" rx="2"/><path class="c" d="M52 62V36M68 62V36M52 36h16"/><path class="s" d="M50 71v10M60 71v12M70 71v10"/></svg><b>Elektron lampa</b><small>1-ci nəsil, ENIAC (1946)</small></div><div class="fig"><svg viewBox="0 0 120 90" role="img" aria-label="Maqnit lenti"><circle class="f" cx="38" cy="38" r="17"/><circle class="s" cx="38" cy="38" r="5"/><circle class="f" cx="84" cy="38" r="17"/><circle class="s" cx="84" cy="38" r="5"/><path class="c" d="M38 55 H84 M38 21 H84"/><rect class="s" x="14" y="62" width="92" height="14" rx="3"/></svg><b>Maqnit lenti</b><small>Xarici yaddaş, 2-ci nəsil</small></div><div class="fig"><svg viewBox="0 0 120 90" role="img" aria-label="Tranzistor"><path class="f" d="M36 56 V38 a24 24 0 0 1 48 0 V56 z"/><path class="s" d="M44 70v14M60 70v14M76 70v14M36 56h48v14H36z"/><text class="tx" x="60" y="44" text-anchor="middle">T</text></svg><b>Tranzistor</b><small>2-ci nəsil, yarımkeçiricilər</small></div><div class="fig"><svg viewBox="0 0 120 90" role="img" aria-label="İnteqral sxem"><path class="s" d="M30 22v10M30 58v10"/><path class="s" d="M45 22v10M45 58v10"/><path class="s" d="M60 22v10M60 58v10"/><path class="s" d="M75 22v10M75 58v10"/><path class="s" d="M90 22v10M90 58v10"/><rect class="f" x="24" y="32" width="72" height="26" rx="3"/><circle class="s" cx="34" cy="40" r="3"/><text class="tx" x="64" y="49" text-anchor="middle">IC</text></svg><b>İnteqral sxem</b><small>3-cü nəsil, mikroelektronika</small></div><div class="fig"><svg viewBox="0 0 120 90" role="img" aria-label="Mikroprosessor"><path class="s" d="M40 14v9M40 67v9M16 26h9M95 26h9"/><path class="s" d="M53 14v9M53 67v9M16 39h9M95 39h9"/><path class="s" d="M66 14v9M66 67v9M16 52h9M95 52h9"/><path class="s" d="M79 14v9M79 67v9M16 65h9M95 65h9"/><rect class="f" x="25" y="23" width="70" height="44" rx="4"/><rect class="c" x="42" y="33" width="36" height="24" rx="2"/><text class="tx" x="60" y="49" text-anchor="middle">CPU</text></svg><b>Mikroprosessor</b><small>4-cü nəsil, BİS / ÇBİS</small></div><div class="fig"><svg viewBox="0 0 120 90" role="img" aria-label="Fərdi kompüter"><rect class="f" x="18" y="12" width="60" height="42" rx="4"/><rect class="s" x="24" y="18" width="48" height="30"/><path class="s" d="M48 54v8M36 64h24"/><rect class="s" x="86" y="22" width="22" height="44" rx="3"/><circle class="d" cx="97" cy="56" r="2"/><path class="s" d="M90 30h14M90 36h14"/><path class="c" d="M16 78h54"/></svg><b>Fərdi kompüter</b><small>Monitor + sistem bloku + klaviatura</small></div><div class="fig"><svg viewBox="0 0 120 90" role="img" aria-label="Süni intellekt"><path class="c" d="M25 45L55 22"/><path class="c" d="M25 45L55 45"/><path class="c" d="M25 45L55 68"/><path class="c" d="M55 22L90 32"/><path class="c" d="M55 22L90 58"/><path class="c" d="M55 45L90 32"/><path class="c" d="M55 45L90 58"/><path class="c" d="M55 68L90 32"/><path class="c" d="M55 68L90 58"/><circle class="f" cx="25" cy="45" r="7"/><circle class="f" cx="55" cy="22" r="7"/><circle class="f" cx="55" cy="45" r="7"/><circle class="f" cx="55" cy="68" r="7"/><circle class="f" cx="90" cy="32" r="7"/><circle class="f" cx="90" cy="58" r="7"/></svg><b>Süni intellekt</b><small>5-ci nəsil, bu günün və gələcəyin kompüterləri</small></div></div><h3>Neyman prinsipləri</h3>
+  <ul>
+    <li>Kompüter proqramla idarə olunan avtomatdır.</li>
+    <li>Ardıcıl ünvanlanan vahid yaddaş: proqram və verilənlər birgə saxlanılır.</li>
+    <li>Əmrlərə də verilənlər kimi baxmaq və onlar üzərində əməliyyat aparmaq olar.</li>
+    <li>Verilənin tipini aparat yox, proqram müəyyən edir.</li>
+  </ul><h3>Neyman arxitekturası</h3>
+<div class="card fig" style="padding:10px"><svg class="big" viewBox="0 0 640 260" role="img" aria-label="Neyman arxitekturası">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--cyan)"/></marker></defs>
+<rect class="f" x="230" y="20" width="180" height="70" rx="8"/><text class="tx" x="320" y="48" text-anchor="middle" style="font-size:14px">YADDAŞ</text><text class="tx" x="320" y="70" text-anchor="middle">proqram + verilənlər</text>
+<rect class="f" x="230" y="170" width="180" height="70" rx="8"/><text class="tx" x="320" y="198" text-anchor="middle" style="font-size:14px">MİKROPROSESSOR</text><text class="tx" x="320" y="220" text-anchor="middle">İQ + HMQ</text>
+<rect class="f" x="20" y="95" width="130" height="70" rx="8"/><text class="tx" x="85" y="125" text-anchor="middle" style="font-size:14px">GİRİŞ</text><text class="tx" x="85" y="146" text-anchor="middle">klaviatura, siçan</text>
+<rect class="f" x="490" y="95" width="130" height="70" rx="8"/><text class="tx" x="555" y="125" text-anchor="middle" style="font-size:14px">ÇIXIŞ</text><text class="tx" x="555" y="146" text-anchor="middle">monitor, printer</text>
+<path class="c" d="M305 90V170" marker-end="url(#ar)"/><path class="c" d="M335 170V90" marker-end="url(#ar)"/>
+<path class="c" d="M150 130H190V205H230" marker-end="url(#ar)"/><path class="c" d="M410 205H450V130H490" marker-end="url(#ar)"/>
+</svg><small>Proqram və verilənlər vahid yaddaşda saxlanılır, prosessor onları ardıcıl oxuyub icra edir.</small></div>
+  <p><b>Struktur</b> konkret tərkibi və əlaqələri, <b>arxitektura</b> isə tərkib hissələrinin qarşılıqlı əlaqə qaydalarını göstərir. Ölçü və məhsuldarlığa görə: super, böyük (Main Frame), orta, mini, mikro kompüterlər.</p>
+<h3>Ölçüsünə və məhsuldarlığına görə siniflər</h3><div class="card fig" style="padding:10px"><svg class="big" viewBox="0 0 640 200" role="img" aria-label="Kompüter sinifləri"><rect class="f" x="14" y="20" width="22" height="120" rx="3"/><path class="c" d="M18 40h14M18 56h14M18 72h14"/><rect class="f" x="40" y="20" width="22" height="120" rx="3"/><path class="c" d="M44 40h14M44 56h14M44 72h14"/><rect class="f" x="66" y="20" width="22" height="120" rx="3"/><path class="c" d="M70 40h14M70 56h14M70 72h14"/><rect class="f" x="92" y="20" width="22" height="120" rx="3"/><path class="c" d="M96 40h14M96 56h14M96 72h14"/><text class="tx" x="66" y="162" text-anchor="middle">Super</text><rect class="f" x="150" y="50" width="90" height="90" rx="4"/><text class="tx" x="195.0" y="156" text-anchor="middle"></text><path class="c" d="M162 70h66M162 88h66M162 106h66"/><text class="tx" x="195" y="162" text-anchor="middle">Böyük (Main Frame)</text><rect class="f" x="268" y="76" width="66" height="64" rx="4"/><text class="tx" x="301.0" y="156" text-anchor="middle"></text><path class="c" d="M278 94h46M278 108h46"/><text class="tx" x="301" y="162" text-anchor="middle">Orta</text><rect class="f" x="362" y="92" width="56" height="48" rx="4"/><text class="tx" x="390.0" y="156" text-anchor="middle"></text><text class="tx" x="390" y="162" text-anchor="middle">Mini</text><rect class="f" x="450" y="86" width="64" height="42" rx="3"/><path class="s" d="M440 128h84l-6 12h-72z"/><text class="tx" x="482" y="162" text-anchor="middle">Mikro (PC)</text><rect class="f" x="546" y="92" width="26" height="48" rx="5"/><circle class="d" cx="559" cy="132" r="2"/><text class="tx" x="559" y="162" text-anchor="middle">Smartfon</text><path class="c" d="M20 184H620" marker-end="url(#ar)"/><text class="tx" x="320" y="198" text-anchor="middle" style="fill:var(--mute)">ölçü və gücə görə böyükdən kiçiyə</text></svg></div>
+</section>
+
+<!-- 4 SİSTEM QURULUŞU -->
+<section id="sistem" class="view" data-sec>
+  <div class="sh"><span class="n">04</span><h2>Kompüterin sistem quruluşu</h2></div>
+  <p>Aşağıdakı sxemdə hər blokun üzərinə toxun, izahı altda açılacaq.</p>
+  <div class="card" style="padding:10px">
+    <svg class="arch" viewBox="0 0 720 440" role="img" aria-label="Kompüterin ümumi strukturu">
+      <rect class="zone" x="10" y="10" width="700" height="250" rx="12"/>
+      <text class="zlab" x="22" y="30">MƏRKƏZİ HİSSƏ</text>
+      <rect class="zone" x="26" y="42" width="360" height="130" rx="10"/>
+      <text class="zlab" x="38" y="60">Mikroprosessor</text>
+
+      <g class="blk" data-k="iq" tabindex="0"><rect x="40" y="72" width="150" height="80" rx="8"/><text x="115" y="108" text-anchor="middle">İQ</text><text class="sub" x="115" y="128" text-anchor="middle">İdarəetmə qurğusu</text></g>
+      <g class="blk" data-k="hmq" tabindex="0"><rect x="212" y="72" width="160" height="80" rx="8"/><text x="292" y="108" text-anchor="middle">HMQ</text><text class="sub" x="292" y="128" text-anchor="middle">Hesab-məntiq qurğusu</text></g>
+
+      <rect class="zone" x="410" y="42" width="286" height="130" rx="10"/>
+      <text class="zlab" x="422" y="60">DYQ — daxili yaddaş</text>
+      <g class="blk" data-k="ram" tabindex="0"><rect x="424" y="72" width="124" height="80" rx="8"/><text x="486" y="108" text-anchor="middle">Əməli (RAM)</text><text class="sub" x="486" y="128" text-anchor="middle">müvəqqəti</text></g>
+      <g class="blk" data-k="rom" tabindex="0"><rect x="560" y="72" width="124" height="80" rx="8"/><text x="622" y="108" text-anchor="middle">Daimi (ROM)</text><text class="sub" x="622" y="128" text-anchor="middle">BIOS, POST</text></g>
+
+      <path class="flow" d="M190 112 H212"/>
+      <path class="flow" d="M372 112 H424"/>
+
+      <!-- bus -->
+      <line class="bus" x1="30" y1="205" x2="690" y2="205"/>
+      <text x="360" y="198" text-anchor="middle" style="fill:var(--cyan)" font-family="JetBrains Mono,monospace" font-size="11">SİSTEM İNTERFEYSİ (şinlər)</text>
+      <g class="blk" data-k="bus" tabindex="0"><rect x="300" y="212" width="120" height="30" rx="6" style="fill:var(--blk)"/><text x="360" y="232" text-anchor="middle" style="font-size:11px">Şin nədir?</text></g>
+      <path class="flow" d="M115 152 V205"/><path class="flow" d="M486 152 V205"/><path class="flow" d="M292 152 V205"/>
+
+      <rect class="zone" x="10" y="275" width="700" height="150" rx="12"/>
+      <text class="zlab" x="22" y="295">PERİFERİYA HİSSƏSİ</text>
+      <path class="flow" d="M120 205 V320"/><path class="flow" d="M360 242 V320" style="display:none"/><path class="flow" d="M360 205 V320"/><path class="flow" d="M600 205 V320"/>
+      <g class="blk" data-k="xyq" tabindex="0"><rect x="40" y="320" width="170" height="80" rx="8"/><text x="125" y="356" text-anchor="middle">XYQ</text><text class="sub" x="125" y="376" text-anchor="middle">Xarici yaddaş qurğusu</text></g>
+      <g class="blk" data-k="dxq" tabindex="0"><rect x="275" y="320" width="170" height="80" rx="8"/><text x="360" y="356" text-anchor="middle">DXQ</text><text class="sub" x="360" y="376" text-anchor="middle">Daxiletmə-xaricetmə</text></g>
+      <g class="blk" data-k="ip" tabindex="0"><rect x="515" y="320" width="170" height="80" rx="8"/><text x="600" y="356" text-anchor="middle">İP</text><text class="sub" x="600" y="376" text-anchor="middle">İdarə pultu</text></g>
+    </svg>
+  </div>
+  <div class="card" id="archinfo" style="margin-top:10px"><h4>Blok seç</h4><p class="dim">Sxemdə hər hansı bloka toxun.</p></div>
+
+  <h3>Sistem blokunun daxilində</h3>
+  <div class="grid g3">
+    <div class="card"><b class="ok">Qida bloku</b><p>Şəbəkənin dəyişən cərəyanını qurğuların işlətdiyi sabit cərəyana çevirir.</p></div>
+    <div class="card"><b class="ok">Ana kart</b><p>Əsas qurğuları üzərində saxlayır və aralarında məlumat mübadiləsini təmin edir. Anakartsız kompüter işləməz.</p></div>
+    <div class="card"><b class="ok">Sərt disk (HDD)</b><p>Məlumatı uzun müddət saxlayır. Maqnit disklərdən və oxuyucu başlıqdan ibarətdir.</p></div>
+  </div>
+
+  <h3>Ana kartın üzərində</h3>
+  <div class="grid g2">
+    <div class="card"><b class="cy">CPU (mikroprosessor)</b><p>İnformasiyanı ikilik kodda emal edir, İQ + HMQ-dan ibarətdir. Sürəti <b>takt tezliyi</b> (MHz, GHz) ilə ölçülür. Digər parametrlər: mərtəbə (1 taktda emal olunan bit sayı), əmrlər toplusu (CISC/RISC), işçi gərginlik.</p></div>
+    <div class="card"><b class="cy">Keş yaddaş</b><p>CPU RAM-dan sürətlidir, keş onların arasında bufer rolu oynayır. 1-ci səviyyə sürətli, kiçik; 2-ci səviyyə böyük, daha yavaş.</p></div>
+    <div class="card"><b class="cy">CMOS</b><p>Saat, tarix və BIOS ayarlarını saxlayır. Öz batareyası var; batareya çıxarılsa saat sıfırlanır.</p></div>
+    <div class="card"><b class="cy">Çipsetlər</b><p>İnformasiya axınına nəzarət edir. <b>Şimal</b>: RAM, CPU, videokart. <b>Cənub</b>: portlar, slotlar, ROM və s.</p></div>
+    <div class="card"><b class="cy">Slot, şin, kontroller</b><p>Slot əlavə plataları qoşur. Şinlər verilənləri və idarə siqnallarını daşıyır (ISA, EISA, PCI). Kontroller xarici qurğunun işini idarə edən sxemdir.</p></div>
+    <div class="card"><b class="cy">Videokart, səs kartı, şəbəkə kartı</b><p>Analoqu rəqəmsala və əksinə çevirən qurğulardır; hər birinin öz mikroprosessoru var.</p></div>
+  </div>
+
+  <h3>Portlar</h3>
+  <div class="scroll"><table>
+    <tr><th>Port</th><th>Təyinatı</th></tr>
+    <tr><td>LPT</td><td>25 kontaktlı paralel; printer, skaner</td></tr>
+    <tr><td>COM</td><td>9 kontaktlı ardıcıl port</td></tr>
+    <tr><td>USB</td><td>Sürətli ardıcıl port (1.1, 2.0, 3.0, 3.1)</td></tr>
+    <tr><td>FireWire (IEEE)</td><td>Apple; rəqəmsal kameralar</td></tr>
+    <tr><td>PS/2</td><td>Əvvəllər maus və klaviatura</td></tr>
+    <tr><td>HDMI, VGA, DVI, S-Video</td><td>Videokartın görüntü çıxışları</td></tr>
+  </table></div>
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> LPT, COM, PS/2 və FireWire portları, VGA/DVI/S-Video çıxışları, “USB 3.1 ən sürətlisidir”, sərt disk (HDD) əsas yaddaş kimi.<br><span class="lb nw">TƏZƏ</span> USB-C (USB4-ə qədər), HDMI və DisplayPort, Thunderbolt; yaddaşda SSD (NVMe) geniş yayılıb. Disk yaddaşda HDD-nin yerini SSD tutur.</div>
+  <div class="note"><b>RAM və ROM fərqi:</b> RAM enerjidən asılıdır, söndürəndə silinir. ROM enerjidən asılı deyil, BIOS-u saxlayır. <b>BOOT</b> — BIOS-un əməliyyat sistemini sərt diskdən RAM-a yükləməsi. <b>POST</b> — açılışda əsas qurğuların yoxlanması (xəta olsa “bip” səsi).</div>
+  <p><b>Fərdi kompüterin növləri:</b> stolüstü, barebone, planşet, noutbuk, subnoutbuk, cib (palmtop), kommunikator və smartfon.</p>
+</section>
+
+<!-- 5 ALQORİTM -->
+<section id="alq" class="view" data-sec>
+  <div class="sh"><span class="n">05</span><h2>Alqoritmlər</h2></div>
+  <p>Alqoritm məsələni həll etmək üçün qaydalara əsaslanan addımlar ardıcıllığıdır.</p>
+  <h3>Məsələnin kompüterdə həlli mərhələləri</h3>
+  <ol style="margin-left:22px">
+    <li>Məsələnin qoyuluşu</li><li>Analiz və tədqiqat</li><li>Həll alqoritminin yaradılması</li><li>İlkin proqramın yazılması</li><li>Proqramın sazlanması</li><li>Nəticələrin təhlili</li>
+  </ol>
+  <h3>Xassələr</h3>
+  <div class="grid g2">
+    <div class="card"><b class="ok">Müəyyənlik</b><p>Hər addım birqiymətli və dəqiqdir.</p></div>
+    <div class="card"><b class="ok">Diskretlik</b><p>Alqoritm addımlara bölünür, hər addım sonlu zamanda icra olunur.</p></div>
+    <div class="card"><b class="ok">Kütləvilik</b><p>Bir sinifdən olan bütün məsələlərə tətbiq oluna bilir və hamı üçün anlaşıqlıdır.</p></div>
+    <div class="card"><b class="ok">Nəticəvilik (sonluluq)</b><p>Sonlu sayda addımdan sonra nəticə verir.</p></div>
+  </div>
+  <div class="note">Qarışdırma: <b>diskretlik</b> = addımın sonlu olması, <b>sonluluq</b> = bütün alqoritmin sonlu olması.</div>
+  <h3>Təsvir üsulları</h3>
+  <ul>
+    <li><b>Nəqli</b> (təbii dildə) — kütləvilik xassəsini zəif ödəyir.</li>
+    <li><b>Alqoritmik dil</b> — ən yığcam üsul, kompüterə yaxındır (Pascal, Basic, Java).</li>
+    <li><b>Blok-sxem</b> — ən əyani üsul.</li>
+    <li><b>Psevdokod</b>.</li>
+  </ul>
+  <h3>Blok-sxem elementləri</h3>
+  <div class="shapes">
+    <div class="shape"><svg viewBox="0 0 120 56"><rect x="8" y="12" width="104" height="32" rx="16"/></svg>Başlanğıc / Son</div>
+    <div class="shape"><svg viewBox="0 0 120 56"><polygon points="24,12 112,12 96,44 8,44"/></svg>Daxil etmə / çıxarma</div>
+    <div class="shape"><svg viewBox="0 0 120 56"><rect x="12" y="12" width="96" height="32"/></svg>Hesablama</div>
+    <div class="shape"><svg viewBox="0 0 120 56"><polygon points="60,4 112,28 60,52 8,28"/></svg>Şərt (qərar)</div>
+  </div>
+  <div class="formula">alqoritm | a və b ədədinin hasili<br>verilir: a, b &nbsp; tapmalı: c = a*b &nbsp; nəticə: c</div>
+  <h3>Tipik strukturlar</h3>
+  <p>Xətti (ardıcıl), şaxələnən (şərtə görə seçim) və dövri (təkrarlanan) strukturlar.</p>
+</section>
+
+<!-- 6 PROQRAM -->
+<section id="pt" class="view" data-sec>
+  <div class="sh"><span class="n">06</span><h2>Proqram təminatı</h2></div>
+  <p>Proqram təminatı üç yerə bölünür: <b>sistem (SPT)</b>, <b>tətbiqi (TPT)</b> və <b>instrumental (İPT)</b>.</p>
+
+  <h3>1. Sistem proqram təminatı</h3>
+  <ul>
+    <li><b>Əməliyyat sistemləri</b> — kompüterin işini idarə edir, aparat, tətbiqi proqramlar və istifadəçi arasında əlaqə (interfeys) yaradır. Nümunələr: MS DOS, Windows, MacOS, UNIX, Linux, Android, iOS.</li>
+    <li><b>Əməliyyat örtükləri</b> — ƏS üzərində yaradılıb istifadəçi interfeysini rahatlaşdırır. MS DOS-da hər iş üçün əmr əzbərləmək lazım idi, <i>Norton Commander</i>, PC Shell, DOS Navigator, Xtree Pro Gold kimi örtüklər bunu asanlaşdırdı.</li>
+    <li><b>Şəbəkə ƏS</b> — şəbəkədəki bütün kompüterlər arasında informasiya mübadiləsini təmin edir (Windows Server, UNIX, Linux, Novell NetWare, Solaris).</li>
+    <li><b>Servis proqramlar</b> — diaqnostika proqramları, antiviruslar, utilitlər, driverlər.</li>
+  </ul>
+
+  <h3>Utilitlər</h3>
+  <div class="scroll"><table>
+    <tr><th>Utilit</th><th>Nə edir</th></tr>
+    <tr><td>Disk Cleanup</td><td>Lazımsız faylları təmizləyir</td></tr>
+    <tr><td>Disk Defragmenter</td><td>Faylın hissələrini ardıcıl klasterlərə yığır, oxuma sürətini artırır</td></tr>
+    <tr><td>Back Up</td><td>Sərt diskdəki məlumatın ehtiyat surətini yaradır</td></tr>
+    <tr><td>Scan Disk</td><td>Diskdəki səhvləri tapıb düzəldir</td></tr>
+    <tr><td>Drive Space</td><td>Diskin tutumunu sıxma yolu ilə artırır</td></tr>
+    <tr><td>Format</td><td>Diskdəki məlumatı tam silir</td></tr>
+    <tr><td>System Information</td><td>Sistem haqqında məlumat verir</td></tr>
+    <tr><td>Task Scheduler</td><td>Xatırladıcı (planlaşdırıcı) rolunu oynayır</td></tr>
+  </table></div>
+  <p><b>Arxivləşdirmə</b> faylın həcmini azaltmaqdır; iki məqsədi var: məlumatı qorumaq (ehtiyat surət) və yeri qənaətlə işlətmək. Proqramlar: WinRAR, WinZip, 7-Zip. Arxiv formatları: ZIP, RAR, ARJ, CAB, TAR. <b>SFX</b> (özüaçılan arxiv) açmaq üçün ayrıca arxivator tələb etmir.</p>
+  <p><b>Driver</b> kompüterlə ona qoşulan qurğu (məsələn printer) arasında əlaqə yaradan proqramdır.</p>
+
+  <h3>Kompüter virusları</h3>
+  <p>Virus çoxalmaq və kanallar, şəbəkələr, daşıyıcılar vasitəsilə yayılmaq qabiliyyəti olan ziyanverici proqramdır. Təsnifat əlamətləri:</p>
+  <div class="scroll"><table>
+    <tr><th>Əlamət</th><th>Növlər</th></tr>
+    <tr><td>Yaşayış mühiti</td><td>Fayl (.com, .exe, .bat), yükləmə (boot-sektor), fayl-yükləmə, şəbəkə</td></tr>
+    <tr><td>Yoluxdurma üsulu</td><td>Rezident (rezident hissəsini əməli yaddaşda saxlayır, söndürülənə kimi qalır), qeyri-rezident</td></tr>
+    <tr><td>Destruktiv imkan</td><td>Ziyansız, təhlükəsiz, təhlükəli, çox təhlükəli</td></tr>
+    <tr><td>Alqoritm xüsusiyyəti</td><td>Kompanyon (faylları dəyişmir), “soxulcan” (şəbəkədə yayılır), “parazit” (fayl və sektorları dəyişir), “tələbə” (primitiv, səhvli), “stels” (“görünməz”, antivirusu aldadır), polimorf (şifrələnən kod), makrovirus</td></tr>
+  </table></div>
+  <h3>Antivirus proqramlar</h3>
+  <div class="scroll"><table>
+    <tr><th>Tip</th><th>Qısa təsvir</th></tr>
+    <tr><td>Filtr (keşikçi)</td><td>Rezident olub təhlükəli əməliyyatları daim izləyir</td></tr>
+    <tr><td>Detektor</td><td>Yalnız ona məlum virusları axtarıb tapır</td></tr>
+    <tr><td>Proqram-həkim (faq)</td><td>Virusu tapır və zərərsizləşdirir, faylı bərpa edir (Kaspersky, NOD32, Avast, Dr.Web…)</td></tr>
+    <tr><td>Müfəttiş</td><td>Fayl və sistem sahələrinin ilkin vəziyyətini yadda saxlayıb cari ilə müqayisə edir (Adinf)</td></tr>
+    <tr><td>İmmunizator (vaksin)</td><td>Vaksinləşdirməklə yoluxmanın qarşısını alır, imkanları məhduddur</td></tr>
+  </table></div>
+
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> Dr.Solomon, Aidstest, AVP, Norton Antivirus, ARJ arxivləri və “immunizator” proqramları artıq işlənmir.<br><span class="lb nw">TƏZƏ</span> Microsoft Defender (Windows-a daxildir), Kaspersky, ESET (NOD32), Avast, Bitdefender və s.; arxivlər: ZIP, 7z, RAR. Müasir antiviruslar bir neçə tipi (filtr, detektor, həkim) birlikdə yerinə yetirir.</div>
+  <h3>2. Tətbiqi proqram təminatı</h3>
+  <p>Konkret məsələni həll etmək üçündür. Növləri: ümumi təyinatlı (universal), üsulyönümlü, problemyönümlü və qlobal şəbəkə proqramları.</p>
+  <div class="scroll"><table>
+    <tr><th>Növ</th><th>Təyinatı</th><th>Nümunələr</th></tr>
+    <tr><td>Mətn redaktoru / prosessoru</td><td>Redaktor yalnız yazıb redaktə edir, prosessor formatlaşdırma da aparır</td><td>NotePad (redaktor); WordPad, MS Word (prosessor)</td></tr>
+    <tr><td>Elektron cədvəl</td><td>Cədvəl yaratmaq və emal etmək</td><td>MS Excel, Lotus 1-2-3, Quattro Pro</td></tr>
+    <tr><td>Qrafik redaktor</td><td>Təsvirlərlə iş</td><td>Photoshop, Illustrator, CorelDraw, Paint</td></tr>
+    <tr><td>Nəşriyyat sistemi</td><td>Kitab və qəzet nəşrə hazırlanması</td><td>Adobe PageMaker, QuarkXPress</td></tr>
+    <tr><td>Təqdimat</td><td>Slaydlarla təqdimat</td><td>PowerPoint, Movie Maker</td></tr>
+    <tr><td>Tərcümə / lüğət</td><td>Mətn və söz tərcüməsi</td><td>Babylon, Prompt; ABBYY Lingvo</td></tr>
+    <tr><td>Mühasibat</td><td>Maliyyə hesabatları</td><td>1C, Logo, Uyum</td></tr>
+    <tr><td>VBİS</td><td>Verilənlər bazasını idarə etmək</td><td>MS Access, Oracle, MySQL, SQL Server</td></tr>
+    <tr><td>İnteqrallaşdırılmış paket</td><td>Bir neçə proqramın birləşməsi</td><td>MS Office, Microsoft Works</td></tr>
+    <tr><td>CAD</td><td>Layihələndirmə (maşınqayırma, memarlıq)</td><td>AutoCAD, ArchiCAD</td></tr>
+    <tr><td>Üsulyönümlü</td><td>Riyazi-iqtisadi məsələlər</td><td>Matlab, Mathcad, Mathematica, Maple, Statistica</td></tr>
+    <tr><td>Qlobal şəbəkə</td><td>Brauzer və e-poçt</td><td>Chrome, Opera, Firefox, Safari; Outlook, Gmail</td></tr>
+  </table></div>
+  <h3>Ofis proqramları (MS Office)</h3>
+  <div class="scroll"><table>
+    <tr><th>Proqram</th><th>Təyinatı</th></tr>
+    <tr><td>Word</td><td>Mətn prosessoru</td></tr>
+    <tr><td>Excel</td><td>Cədvəl prosessoru; düstur <code>=</code> ilə başlayır, məs. <code>=SUM(A1:A5)</code></td></tr>
+    <tr><td>PowerPoint</td><td>Təqdimat</td></tr>
+    <tr><td>Access</td><td>Verilənlər bazası</td></tr>
+    <tr><td>Outlook</td><td>Elektron poçtun idarəsi</td></tr>
+    <tr><td>Project</td><td>Layihələrin planlaşdırılması</td></tr>
+    <tr><td>Visio</td><td>Mürəkkəb informasiyanın vizuallaşdırılması</td></tr>
+    <tr><td>SharePoint</td><td>Verilənlərin birgə istifadəsi, dəyişikliklərə nəzarət</td></tr>
+  </table></div>
+
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> MS Office 2019; Lotus 1-2-3, Quattro Pro, Ami Pro, WordStar kimi proqramlar tarixidir.<br><span class="lb nw">TƏZƏ</span> Microsoft Office 2021/2024 və Microsoft 365 (bulud abunəliyi), həmçinin Google Docs/Sheets, LibreOffice. Əmrlərin əksəriyyəti dəyişməyib.</div>
+  <h3>3. İnstrumental proqram təminatı</h3>
+  <p>Yeni proqram yaratmaq üçündür: proqramlaşdırma dilləri və sistemləri, inteqrallaşmış mühitlər (İDE: Visual Studio, Eclipse, NetBeans, Delphi, Dev C++, Turbo Pascal), proqram kompleksləri (mürəkkəb informasiya sistemləri üçün CASE texnologiyası).</p>
+  <ul>
+    <li>İnsan dilində yazılan proqram <b>ilkin proqram</b>dır. Maşın dilinə çevrilmiş variant <b>işçi proqram</b>dır. Çevirmə <b>translyator</b> (interpretator və ya kompilyator) vasitəsilə olur.</li>
+    <li><b>İnterpretator</b> kodu operator-operator çevirib icra edir (yavaş, istənilən operatordan başlamağa imkan verir). <b>Kompilyator</b> bütün proqramı bir dəfəyə çevirir və səhv varsa xəbər verir.</li>
+    <li><b>Aşağı səviyyəli (maşınyönlü)</b> dillər: Assembler, Avtokod. <b>Yuxarı səviyyəli</b>: C, C++, C#, Java, Python, Pascal, Fortran, Cobol, Visual Basic, Prolog və s.</li>
+    <li><b>Veb-proqramlaşdırma</b>: HTML, CSS, JavaScript, PHP, ASP.NET.</li>
+  </ul>
+</section>
+
+
+<section id="os" class="view" data-sec>
+  <div class="sh"><span class="n">07</span><h2>Əməliyyat sistemləri və fayllar</h2></div>
+  <p>Əməliyyat sistemi kompüterin bütün elementlərinin işini təmin edən proqramlar toplusudur. Kompüter açılanda digər proqramlardan əvvəl əməli yaddaşa yüklənir və onlar üçün mühit yaradır. Telefonlarda da ƏS var.</p>
+  <h3>Təsnifat</h3>
+  <div class="scroll"><table>
+    <tr><th>Əlamət</th><th>Növlər</th></tr>
+    <tr><td>İstifadəçi sayı</td><td>Bir istifadəçili / çoxistifadəçili</td></tr>
+    <tr><td>Eyni vaxtda məsələ sayı</td><td>Birməsələli / çoxməsələli</td></tr>
+    <tr><td>Prosessor sayı</td><td>Birprosessorlu / çoxprosessorlu (superkompüterlər)</td></tr>
+    <tr><td>Prosessorun mərtəbəsi</td><td>8, 16, 32, 64 mərtəbəli</td></tr>
+    <tr><td>İnterfeys</td><td>Əmrli (mətnli) / obyektyönlü (qrafiki)</td></tr>
+    <tr><td>Emal rejimi</td><td>Paket emallı, vaxt bölgülü, real vaxt miqyaslı</td></tr>
+    <tr><td>Resurs istifadəsi</td><td>Şəbəkə / lokal</td></tr>
+  </table></div>
+  <h3>ƏS ailələri</h3>
+  <div class="grid g2">
+    <div class="card"><b class="cy">UNIX</b><p>1969, Bell laboratoriyası, Ken Tompson və Denis Ritçi. Çoxistifadəçili, çoxməsələli.</p></div>
+    <div class="card"><b class="cy">MS DOS</b><p>Microsoft. Əmr sətirli interfeys, biristifadəçili, birməsələli. 1990-cı illərdə Windows tərəfindən sıxışdırılıb.</p></div>
+    <div class="card"><b class="cy">Mac OS</b><p>Apple. İlk versiya 1984, MacOS 10 — 2001. İlk qrafik interfeysli sistem sayılır.</p></div>
+    <div class="card"><b class="cy">OS/2</b><p>IBM, 1987. 32 mərtəbəli, qrafik interfeysli, çoxməsələli; tətbiqi proqramlar azdır.</p></div>
+    <div class="card"><b class="cy">Windows</b><p>Microsoft. Qrafik interfeys, çoxməsələli, çoxistifadəçili. ME, NT, XP, Vista, 7, 8, 10, Server.</p></div>
+  </div>
+  <h3>ƏS-nin əsas funksiyaları və yüklənməsi</h3>
+  <ul>
+    <li>Nüvə avtomatik yüklənməni təmin edir; fayl sistemini təşkil edir; proqramı yaddaşa yükləyib icrasını idarə edir.</li>
+    <li><b>Yüklənmə:</b> açılışda <b>POST</b> prosessor, RAM, videokartı yoxlayır → <b>BIOS</b> işə düşür → <b>BOOT</b>: ƏS xarici yaddaşdan RAM-a yüklənir.</li>
+  </ul>
+
+  <h3>Fayl</h3>
+  <p>Ümumi ad altında saxlanılan verilənlər yığımıdır. İki qrup: <b>icra olunan</b> (proqramlar) və <b>sənəd</b> (icra olunmayan). Ad iki hissədən ibarətdir: <b>ad.genişlənmə</b>; sonuncu nöqtədən sonrakı hissə genişlənmədir. Böyük və kiçik hərflər eyni qəbul edilir.</p>
+  <ul>
+    <li><b>Qısa ad (8.3):</b> ad ən çox 8, genişlənmə 3 simvol. MS DOS-da.</li>
+    <li><b>Uzun ad:</b> Windows-da ən çox <b>255</b> simvol, boşluq və bir neçə nöqtə ola bilər.</li>
+    <li><b>Adda işlənməyən simvollar:</b> <code>/ \ " * &lt; &gt; | : ?</code></li>
+    <li><b>Qurğu adları</b> (DOS-da fayl adı ola bilməz): PRN (printer), AUX, LPT0–LPT9, COM0–COM9, CON (klaviatura/ekran), NUL.</li>
+  </ul>
+  <div class="scroll"><table>
+    <tr><th>Genişlənmə</th><th>Tip</th></tr>
+    <tr><td>.com, .exe</td><td>İcra olunan fayl</td></tr>
+    <tr><td>.bat</td><td>Əmrlər (batch) faylı</td></tr>
+    <tr><td>.txt, .rtf, .doc, .docx</td><td>Mətn və sənəd</td></tr>
+    <tr><td>.dot, .dotx</td><td>Word şablonu</td></tr>
+    <tr><td>.xls, .xlsx</td><td>Elektron cədvəl</td></tr>
+    <tr><td>.ppt, .pptx, .pot</td><td>Təqdimat</td></tr>
+    <tr><td>.pps, .ppsx</td><td>Nümayiş rejimində açılan təqdimat</td></tr>
+    <tr><td>.mdb, .accdb</td><td>Verilənlər bazası</td></tr>
+    <tr><td>.bmp, .png, .jpg, .gif</td><td>Təsvir (gif animasiya)</td></tr>
+    <tr><td>.wav, .mp3, .mid</td><td>Səs</td></tr>
+    <tr><td>.avi, .mpg, .mp4, .flv, .vob</td><td>Video</td></tr>
+    <tr><td>.html, .htm</td><td>İnternet sənədi</td></tr>
+    <tr><td>.dll, .lib, .obj</td><td>Kitabxana</td></tr>
+    <tr><td>.pub</td><td>Publisher</td></tr>
+    <tr><td>.pst, .pab</td><td>Elektron poçt</td></tr>
+    <tr><td>.bak</td><td>Ehtiyat surət</td></tr>
+    <tr><td>.sys</td><td>Sistem faylı</td></tr>
+    <tr><td>.tmp</td><td>Müvəqqəti fayl</td></tr>
+    <tr><td>.bas, .pas, .c, .asm</td><td>Basic, Pascal, C, Assembler ilkin proqramı</td></tr>
+    <tr><td>.zip, .rar, .arj, .tar, .cab</td><td>Arxiv</td></tr>
+  </table></div>
+  <h3>Fayl maskası</h3>
+  <ul>
+    <li><code>*</code> istənilən sayda simvolu (hətta heç nəyi) əvəz edir: <code>K*.doc</code> — K ilə başlayan, genişlənməsi doc olan fayllar; <code>ad.*</code> — adı ad olan, istənilən genişlənmə.</li>
+    <li><code>?</code> ən çox bir simvolu əvəz edir: <code>Sənəd?.docx</code> — Sənəd1.docx, Sənəd5.docx və s.</li>
+  </ul>
+  <h3>Kataloq (qovluq), yol, atribut</h3>
+  <ul>
+    <li>Kataloq fayl haqqında məlumat saxlayan xüsusi fayldır. İçindəki kataloq — altkataloq. Hər diskdə bir <b>baş kataloq</b> var, <code>\</code> ilə göstərilir və silinə bilməz. Kataloqlar ağacvari (iyerarxik) quruluşdadır. İstifadəçinin işlədiyi kataloq — cari kataloq.</li>
+    <li><b>Tam yol:</b> <code>D:\Qovluq\Alt\fayl.mp4</code> (disk adından sonra iki nöqtə, qovluqlar <code>\</code> ilə ayrılır).</li>
+    <li><b>Atributlar:</b> R (yalnız oxunan), H (gizli), S (sistem), A (arxiv).</li>
+  </ul>
+  <h3>Diskin quruluşu</h3>
+  <p><b>Sektor</b> oxuma-yazmanın ən kiçik vahididir. Disk nömrələnmiş hissələrə (<b>klasterlərə</b>) bölünür (formatlaşdırma). Faylın hissələri ayrı-ayrı klasterlərdə səpələnərsə <b>fraqmentasiya</b> olur və oxuma yavaşlayır; <b>Disk Defragmenter</b> hissələri ardıcıl yığır. Fayla həmişə <b>tam klasterlər</b> ayrılır: klaster 4 Kb, fayl 9 Kb olarsa 3 klaster = 12 Kb ayrılır. Hətta 1 baytlıq fayl bir klaster tutur.</p>
+  <h3>Fayl sistemləri</h3>
+  <div class="scroll"><table>
+    <tr><th></th><th>FAT16</th><th>FAT32</th><th>NTFS</th></tr>
+    <tr><td>Klaster ünvanı</td><td>16 bit (2¹⁶ klaster)</td><td>32 bit (2³² klaster)</td><td>—</td></tr>
+    <tr><td>Klaster ölçüsü</td><td>512 bayt–64 Kb</td><td>8–64 Kb</td><td>512 bayt–64 Kb (susmaya görə 4 Kb)</td></tr>
+    <tr><td>Maks. disk</td><td>4 Gb</td><td>8 Tb</td><td>256 Tb</td></tr>
+    <tr><td>Maks. fayl</td><td>2 Gb</td><td>4 Gb</td><td>—</td></tr>
+  </table></div>
+  <p><b>NTFS üstünlükləri:</b> müasir mühafizə, şifrələmə (EFS), sıxma və bərpa, nasaz sektor halında klasteri əvəzləmə, fraqmentasiyanın azalması, hər istifadəçiyə ayrıca Səbət (Recycle Bin). Hansı fayl sistemi olduğunu disk üzərində <i>Properties → General</i> göstərir.</p>
+
+  <div class="tool"><div class="bar"><i></i><i></i><i></i><span>klaster.exe</span></div><div class="tb">
+    <div class="row">
+      <div><label for="kf">Faylın ölçüsü</label><input id="kf" type="text" inputmode="decimal" value="9"></div>
+      <div><label for="kfu">Vahid</label><select id="kfu"><option value="1">bayt</option><option value="1024" selected>Kbayt</option><option value="1048576">Mbayt</option></select></div>
+      <div><label for="kc">Klaster (Kbayt)</label><input id="kc" type="text" inputmode="decimal" value="4"></div>
+    </div>
+    <div class="out" id="kout"></div>
+  </div></div>
+
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> Kitabda NTFS “Windows XP və 7-də”, MacOS isə ən son versiyası Mojave kimi göstərilir. Fayl sistemi hədləri (FAT32: disk 8 Tb) nəzəri ədədlərdir.<br><span class="lb nw">TƏZƏ</span> FAT32-də bir fayl ən çox 4 Gb-dır, disk həddi praktikada çox vaxt 2 Tb göstərilir; flash disklər üçün exFAT var. Hazırda macOS-un daha yeni versiyaları çıxıb. Disk Defragmenter SSD üçün lazım deyil; Windows “Optimize Drives” alətindən istifadə edir.</div>
+  <h3>Windows 10</h3>
+  <ul>
+    <li><b>Versiyalar:</b> Home, Pro (iş mühiti), Enterprise (şirkətlər), Education (təhsil).</li>
+    <li><b>Əsas obyektlər:</b> fayl, qovluq, <b>qısayol</b> — obyektin özü deyil, ona keçiddir (təxminən 1 Kb, sol aşağıda əyri ox). Qısayol silinəndə fayl qalır; fayl silinəndə qısayol işləmir.</li>
+    <li><b>Komponentlər:</b> Desktop (iş masası), Taskbar (tapşırıqlar paneli), Start (baş menyu).</li>
+    <li><b>Mübadilə buferi:</b> Ctrl+C (kopyala), Ctrl+X (kəs), Ctrl+V (yapışdır); pəncərələr arasında keçid Alt+Tab; ad dəyişmək F2; birbaşa silmək Shift+Delete.</li>
+    <li><b>Standart proqramlar (Accessories):</b> WordPad (mətn redaktoru, .rtf), Snipping Tool (ekran şəkli), Windows Media Player, Quick Assist və Remote Desktop Connection (uzaqdan idarə), Steps Recorder, Print 3D, Windows Fax and Scan. Əlçatanlıq: Magnifier (lupa), Narrator (ekran oxuyucu), On-Screen Keyboard, Speech Recognition.</li>
+    <li>Fayllarla iş üçün <b>File Explorer</b> (Bələdçi), parametrlər üçün <b>Control Panel</b> işlədilir.</li>
+  </ul>
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> Windows 10-un dəstəyi 2025-ci il oktyabrın 14-də başa çatıb. MS DOS əmr sətri və Norton Commander tarixi hissədir.<br><span class="lb nw">TƏZƏ</span> Windows 11 (2021) və Windows Terminal/PowerShell. Windows 10-un obyektləri, Start menyusu, File Explorer və Ctrl+C/V/X kimi əsaslar Windows 11-də də eyni qalır. İmtahan proqramı Windows 10-a görədir.</div>
+</section>
+
+
+<!-- 7 VB -->
+<section id="word" class="view" data-sec>
+  <div class="sh"><span class="n">08</span><h2>MS Word mətn prosessoru</h2></div>
+  <p>Word (MS Office paketində) mətn yazmaq, redaktə etmək, formatlaşdırmaq və mətnə cədvəl, diaqram, şəkil, düstur kimi qoşmalar əlavə etmək üçündür. Sənəd faylı <code>.docx</code>, şablon <code>.dotx</code> genişlənməsi ilə saxlanılır (WordPad-in faylı isə <code>.rtf</code>).</p>
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> Kitabda Word 2019 təsvir olunur.<br><span class="lb nw">TƏZƏ</span> Microsoft Word 2021/2024 və Microsoft 365. Lent, tablar və qısayollar demək olar ki, eynidir; yeni versiyalarda bulud və süni intellekt köməkçisi (Copilot) əlavə olunub.</div>
+  <h3>Pəncərənin elementləri</h3>
+  <ul>
+    <li><b>Title bar</b> (başlıq sətri), <b>Quick Access Toolbar</b> (sürətli müraciət paneli), pəncərə düymələri (bükmək, böyütmək/bərpa, bağlamaq).</li>
+    <li><b>Ribbon (Lent):</b> File menyusu və tab vərəqləri. Ribbon ilk dəfə Word 2007-də işlədilib. Standart tablar: <b>Home, Insert, Design, Layout, References, Mailings, Review, View, Help</b>. Şəkil və ya cədvəl seçiləndə kontekst tablar (Picture Format, Table Tools) avtomatik görünür.</li>
+    <li><b>Ruler</b> (xətkeş), <b>Scroll</b> (sürüşdürmə çubuğu), <b>Status Bar</b> (səhifə, söz sayı, dil, görünüş və miqyas), <b>Work Area</b> (işçi sahə).</li>
+    <li>Miqyas: ən azı 10%, susmaya görə 100%, ən çox 500%.</li>
+  </ul>
+  <h3>File menyusu</h3>
+  <div class="scroll"><table>
+    <tr><th>Əmr</th><th>Mənası</th><th>Qısayol</th></tr>
+    <tr><td>New</td><td>Yeni sənəd</td><td>Ctrl+N</td></tr>
+    <tr><td>Open</td><td>Sənədi açmaq</td><td>Ctrl+O</td></tr>
+    <tr><td>Save</td><td>Saxlamaq</td><td>Ctrl+S</td></tr>
+    <tr><td>Save As</td><td>Başqa adla/yerdə/formatda saxlamaq</td><td>F12</td></tr>
+    <tr><td>Print</td><td>Çap</td><td>Ctrl+P</td></tr>
+    <tr><td>Close</td><td>Sənədi bağlamaq</td><td>Ctrl+F4</td></tr>
+    <tr><td>Info</td><td>Sənəd məlumatı, parol qoymaq</td><td></td></tr>
+    <tr><td>Export / Share</td><td>PDF-ə ixrac, paylaşma</td><td></td></tr>
+    <tr><td>Options</td><td>Bütün parametrlər</td><td></td></tr>
+  </table></div>
+
+  <h3>Home tabı (5 qrup)</h3>
+  <p><b>Clipboard</b> (mübadilə buferi), <b>Font</b>, <b>Paragraph</b>, <b>Styles</b>, <b>Editing</b>.</p>
+  <div class="scroll"><table>
+    <tr><th>Əmr</th><th>Qısayol</th></tr>
+    <tr><td>Cut / Copy / Paste</td><td>Ctrl+X / Ctrl+C / Ctrl+V</td></tr>
+    <tr><td>Format Painter (format köçürmə)</td><td>Ctrl+Shift+C / Ctrl+Shift+V</td></tr>
+    <tr><td>Qalın / Kursiv / Altından xətt</td><td>Ctrl+B / Ctrl+I / Ctrl+U</td></tr>
+    <tr><td>Şrift pəncərəsi</td><td>Ctrl+D</td></tr>
+    <tr><td>Şrift (Font) / Ölçü</td><td>Ctrl+Shift+F / Ctrl+Shift+P</td></tr>
+    <tr><td>Change Case (böyük/kiçik hərf)</td><td>Shift+F3</td></tr>
+    <tr><td>Aşağı indeks / Yuxarı indeks</td><td>Ctrl+= / Ctrl+Shift++</td></tr>
+    <tr><td>Hamısını böyük hərf (All caps) / Small caps</td><td>Ctrl+Shift+A / Ctrl+Shift+K</td></tr>
+    <tr><td>Sola / Mərkəzə / Sağa / Enə düzləndirmə</td><td>Ctrl+L / Ctrl+E / Ctrl+R / Ctrl+J</td></tr>
+    <tr><td>Show/Hide (çap olunmayan simvollar)</td><td>Ctrl+*</td></tr>
+    <tr><td>Find / Replace / Go To</td><td>Ctrl+F / Ctrl+H / Ctrl+G</td></tr>
+    <tr><td>Select All</td><td>Ctrl+A</td></tr>
+  </table></div>
+  <p>Şriftin susmaya görə adı Calibri, ölçüsü 11-dir; minimum 8, siyahıda maksimum 72 görünür (daxil edilə bilən hədd 1–1638). Yeni <b>abzas</b> Enter ilə, yeni <b>sətir</b> Shift+Enter ilə yaradılır.</p>
+
+  <h3>Digər tablar</h3>
+  <div class="scroll"><table>
+    <tr><th>Tab</th><th>Nə üçündür</th></tr>
+    <tr><td>Insert</td><td>Page Break (Ctrl+Enter), cədvəl, şəkil, fiqur, diaqram, link (Ctrl+K), Header/Footer, səhifə nömrəsi, Drop Cap, Equation (Alt+=)</td></tr>
+    <tr><td>Design</td><td>Sənədin mövzusu, üslubu, rəngləri, fon və kənarlıqlar</td></tr>
+    <tr><td>Layout</td><td>Səhifə parametrləri (sahələr, istiqamət, ölçü, sütunlar), abzas aralığı və girinti (Indent: Left/Right, Spacing: Before/After)</td></tr>
+    <tr><td>References</td><td>Mündəricat (yeniləmək F9), qeydlər, istinadlar, çarpaz istinad, indeks</td></tr>
+    <tr><td>Mailings</td><td>Zərf, etiket, kütləvi məktub (Mail Merge)</td></tr>
+    <tr><td>Review</td><td>Orfoqrafiya F7, sinonimlər Shift+F7, söz sayı (Word Count), tərcümə, şərh, Track Changes Ctrl+Shift+E</td></tr>
+    <tr><td>View</td><td>Görünüş rejimləri, Zoom, Macros (Alt+F8)</td></tr>
+  </table></div>
+  <p>Cədvəl: maksimum <b>63 sütun</b>. Cədvəl seçiləndə iki kontekst tab açılır: <b>Design</b> (xətlər, rənglər, üslub) və <b>Layout</b> (sətir/sütun əlavə, silmə, birləşdirmə, bölmə).</p>
+
+  <h3>Naviqasiya və seçmə</h3>
+  <div class="scroll"><table>
+    <tr><th>Əməl</th><th>Düymə</th></tr>
+    <tr><td>Soldakı / sağdakı sözü silmək</td><td>Ctrl+Backspace / Ctrl+Delete</td></tr>
+    <tr><td>1 söz sağa/sola keçmək</td><td>Ctrl+→ / Ctrl+←</td></tr>
+    <tr><td>1 abzas yuxarı/aşağı</td><td>Ctrl+↑ / Ctrl+↓</td></tr>
+    <tr><td>Sənədin əvvəlinə/sonuna</td><td>Ctrl+Home / Ctrl+End</td></tr>
+    <tr><td>Seçmə üçün eyni düymələrə Shift əlavə et</td><td>Shift+Ctrl+→ və s.</td></tr>
+    <tr><td>F8: 2× söz, 3× cümlə, 4× abzas, 5× bütün mətn</td><td>F8</td></tr>
+    <tr><td>Sol boşluqda 2× klik / Ctrl+klik</td><td>abzas / bütün mətn</td></tr>
+  </table></div>
+</section>
+
+
+<section id="excel" class="view" data-sec>
+  <div class="sh"><span class="n">09</span><h2>MS Excel cədvəl prosessoru</h2></div>
+  <p>Excel hesablama aparmaq üçün elektron cədvəl proqramıdır (Quattro Pro, SuperCalc, Lotus 1-2-3 kimi). Fayl genişlənməsi <code>.xls</code>, <code>.xlsx</code>. Lent tabları: <b>File, Home, Insert, Page Layout, Formulas, Data, Review, View</b>.</p>
+  <h3>Cədvəlin quruluşu</h3>
+  <ul>
+    <li><b>Name Box</b> — seçilmiş xananın ünvanı; <b>Formula Bar</b> — düstur sətri (xanada nəticə, burada düstur görünür).</li>
+    <li>Bir vərəqdə <b>2²⁰ = 1 048 576 sətir</b> və <b>2¹⁴ = 16 384 sütun</b> (A…Z, AA…, XFD-yə qədər) var. Xana sayı 2³⁴.</li>
+    <li>Xana ünvanında əvvəl sütun, sonra sətir yazılır (K8). Düzgün: AA24, ZZ222. <b>İlkin</b> xana verilən saxlayır, <b>asılı</b> xana düstur saxlayır.</li>
+    <li>İş kitabı vərəqlərdən ibarətdir (Sheet1, Sheet2…). Vərəq adı ən çox <b>31</b> simvol; <code>: ? * / \ [ ]</code> olmaz. Yeni vərəq: Shift+F11. Vərəq növləri: işçi, diaqram, makros, dialoq. Miqyas 10%–400%.</li>
+    <li><b>Diapazon</b> ardıcıl xanalar aralığıdır: <code>A1:C4</code> (12 xana). Xana sayı = sətir sayı × sütun sayı.</li>
+    <li>F2 xananın içini redaktə edir, F4 ünvan növünü dəyişir.</li>
+  </ul>
+  <div class="tool"><div class="bar"><i></i><i></i><i></i><span>diapazon.exe</span></div><div class="tb">
+    <div class="row"><div><label for="rg">Diapazon (məs. B3:F9)</label><input id="rg" type="text" value="B3:F9" spellcheck="false" autocapitalize="characters"></div></div>
+    <div class="out" id="rgout"></div>
+  </div></div>
+
+  <h3>Ünvan növləri</h3>
+  <div class="scroll"><table>
+    <tr><th>Növ</th><th>Yazılış</th><th>Köçürəndə</th></tr>
+    <tr><td>Nisbi</td><td>A2</td><td>Dəyişir. C3-dəki <code>=A2+B1</code> D4-ə köçürülərsə <code>=B3+C2</code> olur</td></tr>
+    <tr><td>Mütləq</td><td>$C$7</td><td>Dəyişmir</td></tr>
+    <tr><td>Qarışıq</td><td>$D4 və ya A$2</td><td>Yalnız $ olmayan hissə dəyişir</td></tr>
+  </table></div>
+
+  <h3>Funksiyalar</h3>
+  <div class="scroll"><table>
+    <tr><th>Funksiya</th><th>Nə edir</th><th>Nümunə</th></tr>
+    <tr><td>SUM</td><td>Cəm</td><td><code>=SUM(9,7)</code> → 16; <code>=SUM(B8:E9)</code></td></tr>
+    <tr><td>SUMIF</td><td>Şərtə uyğun ədədlərin cəmi</td><td><code>=SUMIF(A1:C7,"&gt;4")</code></td></tr>
+    <tr><td>PRODUCT</td><td>Hasil</td><td><code>=PRODUCT(5,7)</code> → 35</td></tr>
+    <tr><td>POWER</td><td>Qüvvət</td><td><code>=POWER(5,2)</code> → 25</td></tr>
+    <tr><td>ABS</td><td>Modul</td><td><code>=ABS(-16)</code> → 16</td></tr>
+    <tr><td>FACT</td><td>Faktorial</td><td><code>=FACT(4)</code> → 24</td></tr>
+    <tr><td>AVERAGE</td><td>Orta qiymət</td><td><code>=AVERAGE(5,6,7)</code> → 6</td></tr>
+    <tr><td>MAX / MIN</td><td>Ən böyük / ən kiçik</td><td><code>=MAX(4,5,6,7)</code> → 7</td></tr>
+    <tr><td>COUNT</td><td>Yalnız ədədləri sayır</td><td><code>=COUNT(A1:F8)</code></td></tr>
+    <tr><td>COUNTA</td><td>Bütün dolu xanaları sayır</td><td><code>=COUNTA(F5:K5)</code></td></tr>
+    <tr><td>COUNTIF</td><td>Şərtə uyğun xanaları sayır</td><td><code>=COUNTIF(A1:D7,"&gt;2019")</code></td></tr>
+    <tr><td>LEN</td><td>Simvol sayı</td><td><code>=LEN("Excel")</code> → 5</td></tr>
+    <tr><td>LEFT / RIGHT</td><td>Soldan / sağdan simvolları kəsir</td><td><code>=LEFT("Mükəmməl",3)</code> → Mük</td></tr>
+    <tr><td>IF</td><td>Şərtə görə iki nəticədən biri</td><td><code>=IF(A3&gt;20;A1+B1;A1*C2)</code></td></tr>
+    <tr><td>AND, OR, NOT, TRUE, FALSE</td><td>Məntiqi funksiyalar</td><td><code>=5&gt;4</code> → TRUE</td></tr>
+  </table></div>
+  <p>Düstur həmişə <code>=</code> işarəsi ilə başlayır. Arqumentlər arasında ayırıcı kompüterin regional ayarından asılı olaraq <code>;</code> və ya <code>,</code> ola bilər.</p>
+  <h3>Xəta kodları</h3>
+  <div class="scroll"><table>
+    <tr><th>Xəta</th><th>Səbəb</th></tr>
+    <tr><td>#DIV/0!</td><td>0-a bölmə</td></tr>
+    <tr><td>#NAME?</td><td>Funksiya adı səhv yazılıb</td></tr>
+    <tr><td>#NUM!</td><td>Düstura yararsız ədəd daxil edilib (kitabda #NUMBER! kimi göstərilib)</td></tr>
+    <tr><td>#REF!</td><td>Mövcud olmayan xanaya istinad</td></tr>
+    <tr><td>#VALUE!</td><td>Mətnlə ədəd arasında hesablama</td></tr>
+    <tr><td>#####</td><td>Ədəd xananın eninə sığmır</td></tr>
+  </table></div>
+  <h3>Home və Insert tabları</h3>
+  <ul>
+    <li><b>Home qrupları:</b> Clipboard, Font, Alignment (düzləndirmə, mətni sarıma, xanaları birləşdirmə), Number (faiz, valyuta, onluq kəsr), Styles, Cells (Insert, Delete, Format), Editing (AutoSum, Fill, Clear, Sort &amp; Filter, Find &amp; Select).</li>
+    <li>Xanada sətri bölmək: <b>Alt+Enter</b>.</li>
+    <li><b>Insert qrupları:</b> Tables (<b>PivotTable</b> mürəkkəb verilənləri xülasə edir), Illustrations, Charts (17 əsas növ), Tours (3D Map), Sparklines (xanada mini qrafik), Filters, Links, Text, Symbols.</li>
+    <li><b>Page Layout:</b> Themes, Page Setup, Scale to Fit, Sheet Options, Arrange. <b>Formulas:</b> Function Library, Defined Names, Formula Auditing, Calculation.</li>
+  </ul>
+</section>
+
+
+<section id="vb" class="view" data-sec>
+  <div class="sh"><span class="n">10</span><h2>Verilənlər bazası və MS Access</h2></div>
+  <p><b>Verilənlər bazası (VB)</b> eyni yerdə saxlanılan, bir-biri ilə əlaqəli və müxtəlif istifadəçilər tərəfindən istifadə olunan nizamlı məlumatlar yığımıdır. <b>Predmet sahə</b> idarəetmənin avtomatlaşdırılması üçün modelləşdirilən real dünya hissəsidir. İdarəetmə proqramı <b>VBİS</b> adlanır (Access, Oracle, MySQL, SQL Server).</p>
+  <ul>
+    <li>Verilən ad, qiymət, tip və struktur ilə təyin olunur. Tipləri: mətn, hesabi, məntiqi, göstərici.</li>
+    <li><b>İnformasiya</b> bazada obyekti əks etdirən verilənlər toplusudur (məs. bir şagirdin ad, soyad, məktəb məlumatı).</li>
+    <li><b>Məntiqi struktur</b> verilənin kompüterdən kənar modeli, <b>fiziki struktur</b> isə yaddaşdakı yerləşməsidir.</li>
+  </ul>
+  <h3>Verilənlər modelləri</h3>
+  <div class="grid g2">
+    <div class="card"><b class="cy">İyerarxik</b><p>Ağac quruluşu; hər obyekt yuxarıdakı yalnız bir obyektə tabedir. Əlaqələr: 1:1, 1:M, M:N.</p></div>
+    <div class="card"><b class="cy">Şəbəkə</b><p>Daha çevik; bir verilənə bir neçə yolla çatmaq olar, əlavə olaraq M:1 əlaqəsi var. Mürəkkəb və bahalıdır.</p></div>
+    <div class="card"><b class="cy">Obyektyönümlü</b><p>Real aləmin obyektləri və onların əməliyyatları ilə işlənir; relyasiya və şəbəkə modellərini birləşdirir.</p></div>
+    <div class="card"><b class="cy">Relyasiya</b><p>Verilənlər əlaqəli cədvəllər şəklindədir. Ən geniş yayılandır.</p></div>
+  </div>
+  <h3>Relyasiya cədvəli</h3>
+  <div class="scroll"><table>
+    <tr><th>№ (açar)</th><th>Ad</th><th>Soyad</th><th>Məktəb</th></tr>
+    <tr><td>1</td><td>Kənan</td><td>Şərifli</td><td>100 saylı</td></tr>
+    <tr><td>2</td><td>Aysel</td><td>Cəfərova</td><td>12 saylı</td></tr>
+  </table></div>
+  <p>Sütun — <b>sahə</b> (atribut), sətir — <b>yazı</b> (kortej), <b>açar</b> — yazını birqiymətli təyin edən sahə.</p>
+
+  <h3>MS Access</h3>
+  <p>Access bazasının genişlənməsi <code>.accdb</code> (köhnə versiyalarda <code>.mdb</code>). Bazanın əsas obyektləri:</p>
+  <div class="scroll"><table>
+    <tr><th>Obyekt</th><th>Təyinatı</th></tr>
+    <tr><td>Table (cədvəl)</td><td>Verilənlər burada saxlanılır; bazanın əsas elementidir</td></tr>
+    <tr><td>Query (sorğu)</td><td>Verilənləri seçmək və emal etmək; Wizard-ın 4 növü: Simple, Crosstab, Find Duplicates, Find Unmatched</td></tr>
+    <tr><td>Form (forma)</td><td>Verilənləri daxil etmək və baxmaq; mənbəyi cədvəl və ya sorğudur. Görünüşlər: Form, Layout, Design</td></tr>
+    <tr><td>Report (hesabat)</td><td>Verilənləri çap üçün təqdim edir, formanın “əksi”dir; redaktə etmək olmaz. Görünüşlər: Report, Print Preview, Layout, Design</td></tr>
+    <tr><td>Macro</td><td>Tez-tez təkrarlanan əməliyyatları avtomatlaşdırır</td></tr>
+    <tr><td>Module</td><td>VBA proqramları üçün</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Datasheet view</b> — verilənlərin cədvəl şəklində daxil olunduğu rejim. <b>Design view</b> — sahə adları, tipləri və təsvir (Description, ≤255 simvol) təyin olunan rejim.</li>
+    <li>Cədvəl və sahə adı ≤ <b>64</b> simvol; bir cədvəldə ≤ <b>255</b> sahə; sahə adı təkrarlana bilməz.</li>
+    <li><b>Sahə tipləri:</b> Short Text (≤255 simvol), Long Text (Memo), Number, Date/Time, Currency, AutoNumber, Yes/No, OLE Object, Hyperlink, Attachment.</li>
+    <li>Export — verilənlərin Excel, mətn, XML, PDF və s. formatlara ixracı.</li>
+  </ul>
+</section>
+
+
+<!-- 8 QRAFİKA -->
+<section id="qrafika" class="view" data-sec>
+  <div class="sh"><span class="n">08</span><h2>Kompüter qrafikası</h2></div>
+  <div class="grid g2">
+    <div class="card"><b class="ok">Rastr</b><p>Təsvir pikselləşmiş nöqtələrdən qurulur. Böyütdükdə keyfiyyət itir (pikselləşmə), həcmi böyükdür. Redaktorlar: MS Paint, Adobe Photoshop, Corel Photo-Paint.</p></div>
+    <div class="card"><b class="ok">Vektor</b><p>Təsvir primitivlərdən (xətt, qövs, çevrə, düzbucaqlı) və riyazi düsturlardan qurulur. Miqyaslananda keyfiyyət itmir, həcm xəttin uzunluğundan asılı deyil.</p></div>
+  </div>
+  <p>Üçüncü növ — <b>üçölçülü</b> qrafikadır (kub, kürə kimi həcmli primitivlər).</p>
+  <h3>Ayırdetmə</h3>
+  <ul><li><b>ppi</b> — ekran (1 düymə düşən piksel)</li><li><b>lpi</b> — printer (1 düymə düşən tor xətti)</li><li><b>dpi</b> — orijinal təsvir (1 düymə düşən nöqtə)</li><li>1 düym = 2,54 sm</li></ul>
+  <h3>Fayl formatları</h3>
+  <div class="scroll"><table>
+    <tr><th>Format</th><th>Xüsusiyyəti</th></tr>
+    <tr><td>BMP</td><td>Paint-in bitlər xəritəsi, keyfiyyətli</td></tr>
+    <tr><td>JPG</td><td>Güclü sıxılma (təxminən 10 dəfə)</td></tr>
+    <tr><td>GIF</td><td>Az rəng, internet üçün, animasiya</td></tr>
+    <tr><td>PNG</td><td>GIF-ə yaxın, pulsuz format</td></tr>
+    <tr><td>TIFF</td><td>Sıxılmasız, peşəkar keyfiyyət</td></tr>
+    <tr><td>PSD</td><td>Photoshop-un öz formatı</td></tr>
+  </table></div>
+  <div class="formula">Rəng sayı N = 2ⁿ &nbsp;⇒&nbsp; 1 piksel n bit &nbsp;(128 rəng ⇒ 7 bit)</div>
+  <div class="formula">Həcm (bit) = en × hündürlük × n</div>
+
+  <div class="tool"><div class="bar"><i></i><i></i><i></i><span>tesvir_hecmi.exe</span></div><div class="tb">
+    <div class="row">
+      <div><label for="iw">En (piksel)</label><input id="iw" type="number" min="1" value="1024"></div>
+      <div><label for="ih">Hündürlük (piksel)</label><input id="ih" type="number" min="1" value="768"></div>
+      <div><label for="ic">Rəng sayı</label><input id="ic" type="number" min="2" value="256"></div>
+    </div>
+    <div class="out" id="iout"></div>
+  </div></div>
+  <p>Rəng modelləri: <b>RGB</b> (qırmızı, yaşıl, mavi — ekran), <b>CMYK</b> (tünd mavi, bənövşəyi, sarı, qara — çap).</p>
+  <h3>RGB və CMYK dərindən</h3>
+  <ul>
+    <li><b>RGB</b> toplayıcı modeldir: işıq qarışır. Üç rəng birlikdə ağ verir, üçü də sönəndə qara alınır.</li>
+    <li><b>CMYK</b> çıxıcı modeldir: boya qarışır və işığı udur. Qara (K) ayrıca əlavə olunur, çünki üç boyanın qarışığı təmiz qara vermir.</li>
+    <li>RGB-də hər kanal adətən 8 bit (0–255) tutur. Beləliklə 1 piksel = 3 × 8 = 24 bit, rəng sayı 2²⁴ = 16 777 216 olur ("True Color").</li>
+  </ul>
+  <div class="formula">Rəng dərinliyi: 1 bit ⇒ 2 rəng &nbsp;|&nbsp; 8 bit ⇒ 256 &nbsp;|&nbsp; 16 bit ⇒ 65 536 &nbsp;|&nbsp; 24 bit ⇒ 16 777 216</div>
+  <h3>Paint redaktorunun əsas alətləri</h3>
+  <div class="scroll"><table>
+    <tr><th>Alət</th><th>Nə edir</th></tr>
+    <tr><td>Pencil (Qələm)</td><td>Sərbəst nazik xətt çəkir</td></tr>
+    <tr><td>Brush (Fırça)</td><td>Müxtəlif forma və qalınlıqda iz buraxır</td></tr>
+    <tr><td>Eraser (Pozan)</td><td>Silir, yerinə fon rəngi qoyur</td></tr>
+    <tr><td>Fill (Doldurma)</td><td>Qapalı sahəni rənglə doldurur; sahə qapalı deyilsə rəng bütün təsvirə yayılır</td></tr>
+    <tr><td>Color picker (Pipet)</td><td>Təsvirdən rəng götürür</td></tr>
+    <tr><td>Select (Seçmə)</td><td>Hissəni ayırır, köçürmək, kəsmək, döndərmək üçün</td></tr>
+    <tr><td>Text (Mətn)</td><td>Təsvirə yazı əlavə edir</td></tr>
+    <tr><td>Shapes (Fiqurlar)</td><td>Xətt, düzbucaqlı, çevrə və s. primitivlər; Shift basılı qalanda kvadrat və dairə alınır</td></tr>
+  </table></div>
+  <ul>
+    <li>Paint-də sənəd standart olaraq <b>PNG</b> kimi saxlanır, BMP və JPG də seçmək olar.</li>
+    <li>Təsvirin ölçüsünü dəyişəndə (Resize) eni və hündürlüyü mütənasib saxlamaq lazımdır, əks halda təsvir əyilir.</li>
+  </ul>
+  <div class="oldn"><span class="lb">KÖHNƏ</span> Kitabda Paint-in köhnə pəncərəsi təsvir olunur, məsələn Windows XP/7 görünüşü.<br><span class="lb nw">TƏZƏ</span> Windows 10/11-də Paint lent (Ribbon) interfeysi ilə gəlir, alətlərin adları və mənası eynidir.</div>
+  <h3>Hesablama nümunəsi</h3>
+  <div class="card"><p>800 × 600 ölçülü, 256 rəngli təsvir.<br>256 = 2⁸ ⇒ n = 8 bit.<br>Həcm = 800 × 600 × 8 = 3 840 000 bit = 480 000 bayt ≈ 468,75 Kb.</p></div>
+</section>
+
+<!-- 9 ŞƏBƏKƏ -->
+<section id="sebeke" class="view" data-sec>
+  <div class="sh"><span class="n">10</span><h2>Kompüter şəbəkələri</h2></div>
+  <p>İki və daha çox kompüterin informasiya mübadiləsi üçün rabitə vasitələri ilə birləşdirilməsi <b>kompüter şəbəkəsidir</b>. İlk şəbəkə 1969-cu il oktyabrın 29-da Kaliforniya Universitetində iki kompüterin birləşdirilməsi ilə yaranıb.</p>
+  <h3>Əhatə dairəsinə görə</h3>
+  <div class="scroll"><table>
+    <tr><th>Növ</th><th>Mənası</th></tr>
+    <tr><td>PAN</td><td>Fərdi (qurğular arasında simli əlaqə)</td></tr>
+    <tr><td>WPAN</td><td>Fərdi simsiz; ən geniş yayılanı Bluetooth (~10 Mbit/s)</td></tr>
+    <tr><td>LAN</td><td>Lokal; 1–2 km; sürətli, xəta az. Mənfi: baha, virus asan yayılır, administrator lazım</td></tr>
+    <tr><td>MAN</td><td>Şəhər miqyaslı, iki LAN-ın birləşməsi</td></tr>
+    <tr><td>WAN</td><td>Qlobal: şəhər, region, milli, transmilli</td></tr>
+  </table></div>
+  <p>Təsnifat əlamətləri: kompüterlər arası məsafə, təyinat, xidmət sayı, topologiya, idarə prinsipi, ötürmə mühiti.</p>
+
+  <h3>Şəbəkə avadanlıqları</h3>
+  <div class="scroll"><table>
+    <tr><th>Qurğu</th><th>Təyinatı</th></tr>
+    <tr><td>Modem</td><td>Telefon xətti ilə kompüteri şəbəkəyə qoşur (modulyasiya + demodulyasiya)</td></tr>
+    <tr><td>HUB (XAB)</td><td>Ulduzvari topologiyada düyünləri birləşdirir; fiziki səviyyə</td></tr>
+    <tr><td>Repeater</td><td>Siqnalı təkrarlayıb şəbəkəni böyüdür; fiziki səviyyə</td></tr>
+    <tr><td>Switch (çevirici)</td><td>Eyni şəbəkədəki kompüterləri birləşdirir; kanal səviyyəsi</td></tr>
+    <tr><td>Bridge (körpü)</td><td>Müxtəlif topologiyalı, eyni protokollu şəbəkələri birləşdirir; kanal səviyyəsi</td></tr>
+    <tr><td>Router</td><td>Müxtəlif topologiya və protokollu şəbəkələri birləşdirir; şəbəkə səviyyəsi</td></tr>
+    <tr><td>Şlüz (Gateway)</td><td>İki müxtəlif şəbəkə (protokol) arasında əlaqə yaradır</td></tr>
+    <tr><td>UPS</td><td>Fasiləsiz qida mənbəyi; elektrik kəsiləndə məlumat itmir</td></tr>
+    <tr><td>Terminator</td><td>Kabelin ucunda enerji uducusu (rezistor)</td></tr>
+    <tr><td>Transiver, konnektor</td><td>Kabellə şəbəkə adapterini qoşmaq üçün</td></tr>
+  </table></div>
+
+  <h3>Topologiyalar</h3>
+  <div class="grid g3">
+    <div class="card"><b class="cy">Şin</b><p>Hamı bir rabitə xəttinə paralel qoşulur. İki kompüter eyni anda göndərərsə <b>toqquşma</b> olur. Bir kompüterin sıradan çıxması işə təsir etmir.</p></div>
+    <div class="card"><b class="cy">Halqa</b><p>Qapalı dairə. <b>Marker</b> prinsipi: markeri tutan kompüter informasiya göndərə bilər.</p></div>
+    <div class="card"><b class="cy">Ulduz</b><p>Hamı mərkəzi qovşağa (hub, server) qoşulur. Kompüterin xarab olması təsir etmir, mərkəzi qovşaq xarab olsa şəbəkə dayanır.</p></div>
+  </div>
+  <h3>Texnologiyalar</h3>
+  <div class="scroll"><table>
+    <tr><th>Texnologiya</th><th>Topologiya</th><th>Mühit</th><th>Sürət</th></tr>
+    <tr><td>Ethernet</td><td>Şin</td><td>Koaksial kabel</td><td>10 Mbit/s</td></tr>
+    <tr><td>FDDI</td><td>İkiqat halqa</td><td>Optik-lifli kabel</td><td>100 Mbit/s</td></tr>
+    <tr><td>Token Ring</td><td>Halqa (dairə)</td><td>—</td><td>4 və 16 Mbit/s</td></tr>
+    <tr><td>100VG-AnyLAN</td><td>Ulduz</td><td>Burulmuş cüt, optik lif</td><td>100 Mbit/s</td></tr>
+  </table></div>
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> Koaksial kabel, Ethernet 10 Mbit/s, Token Ring, FDDI, 100VG-AnyLAN, HUB və terminatorlar bu gün demək olar ki, işlənmir. GPRS (100 KB/s) və 3G də köhnəlib.<br><span class="lb nw">TƏZƏ</span> Burulmuş cüt və optik lif üzərində Ethernet (1–10 Gbit/s və yuxarı), switch-lər, Wi-Fi 6/7, 4G/5G. HUB-ı switch əvəz edib.</div>
+  <h3>Server-kliyent</h3>
+  <p><b>Server</b> resursları (fayl, printer, şəkil) paylayan güclü kompüterdir, <b>kliyent</b> bu resurslardan istifadə edən tərəfdir (adətən fərdi kompüter). Mərkəzi idarəetmə və təhlükəsizlik üçün işlədilir.</p>
+
+  <h3>OSI modeli (1983)</h3>
+  <div class="scroll"><table>
+    <tr><th>№</th><th>Səviyyə</th><th>Vəzifəsi</th><th>Protokol / mühit</th></tr>
+    <tr><td>7</td><td>Tətbiqi</td><td>Fayl, printer, veb səhifələrə müraciət</td><td>HTTP, FTP, SMTP, DNS, Telnet, SNMP</td></tr>
+    <tr><td>6</td><td>Təqdimetmə</td><td>Məlumatın təsvir formasını (sintaksisi) müəyyən edir</td><td></td></tr>
+    <tr><td>5</td><td>Seans</td><td>Dialoqun idarə olunması</td><td></td></tr>
+    <tr><td>4</td><td>Nəqliyyat</td><td>Etibarlı ötürmə, məlumatı paketlərə bölür</td><td>TCP, UDP, RTP</td></tr>
+    <tr><td>3</td><td>Şəbəkə</td><td>Düzgün istiqamətin seçilməsi, ünvanlaşdırma</td><td>IP, ICMP, ARP, RARP</td></tr>
+    <tr><td>2</td><td>Kanal</td><td>Kadrların düzgünlüyü, səhvlərin aşkarlanması</td><td></td></tr>
+    <tr><td>1</td><td>Fiziki</td><td>Bitlərin ötürülməsi, siqnal, sürət</td><td>Koaksial, burulmuş cüt, optik lif; Ethernet, Token Ring, FDDI</td></tr>
+  </table></div>
+  <p>Ən aşağı səviyyə fiziki, ən yuxarı tətbiqidir.</p>
+</section>
+
+
+<section id="internet" class="view" data-sec>
+  <div class="sh"><span class="n">11</span><h2>İnternet şəbəkələri</h2></div>
+  <p>İnternetin kökü ABŞ-ın ARPANET layihəsinə gedir (1960-cı illər). 1969-cu il oktyabrın 29-da iki kompüter vahid sistemdə birləşdirildi və bu tarix internetin yaranma günü hesab olunur.</p>
+  <h3>Modem</h3>
+  <p>Modem adı <i>modulyasiya və demodulyasiya</i> sözlərindən yaranıb. Əsas xarakteristikası <b>buraxılış qabiliyyətidir</b> (bps).</p>
+  <div class="formula">bps = bod × bit &nbsp; (2800 bod × 8 bit = 22 400 bps)</div>
+  <div class="tool"><div class="bar"><i></i><i></i><i></i><span>modem_ve_yukleme.exe</span></div><div class="tb">
+    <div class="row">
+      <div><label for="mb">Sürət (bod)</label><input id="mb" type="number" min="0" value="2800"></div>
+      <div><label for="mbt">Siqnalda bit</label><input id="mbt" type="number" min="1" value="8"></div>
+      <div><label for="mfs">Fayl (Mbayt)</label><input id="mfs" type="number" min="0" value="10"></div>
+      <div><label for="mfv">Sürət (Mbit/s)</label><input id="mfv" type="number" min="0.001" step="any" value="8"></div>
+    </div>
+    <div class="out" id="mout"></div>
+  </div></div>
+  <p><b>Operator</b> şəbəkənin normal işini təmin edən təşkilatdır, <b>provayder</b> internet xidmətini istifadəçilərə təqdim edən təşkilatdır.</p>
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> Modem “telefon xətti ilə qoşulma” kimi təsvir edilir (dial-up).<br><span class="lb nw">TƏZƏ</span> Bu gün əsas qoşulma optik lif, kabel, Wi-Fi və mobil (4G/5G) vasitəsilədir. Modem/router bir cihazda birləşib.</div>
+
+  <h3>Ünvanlaşdırma</h3>
+  <ul>
+    <li><b>IP ünvan:</b> 4 hissə (oktet), hər biri 0–255, nöqtə ilə ayrılır. Hər hissə 1 bayt ⇒ 32 bit = 4 bayt. Məs. 192.168.1.100. Mənfi ola bilməz. <b>Statik</b> IP dəyişmir, <b>dinamik</b> IP şəbəkədən ayrılanda dəyişir və <b>DHCP</b> server tərəfindən verilir.</li>
+    <li><b>MAC ünvan:</b> şəbəkə adapterinin lokal ünvanıdır, 6 bayt = 48 bit, onaltılıq yazılır (2A-3C-16-1F-CE-6D).</li>
+    <li><b>URL:</b> <code>http://www.sayt.com/sehife.html</code> — <i>http</i> protokol, <i>www</i> xidmət, <i>sayt.com</i> sayt adı, <i>sehife.html</i> fayl.</li>
+    <li><b>DNS:</b> domen adını IP-yə, IP-ni ada çevirir. Domen adı soldan sağa oxunur, ən sağdakı ən yüksək səviyyəlidir: <code>www.magistrol.edu.az</code> — az (ölkə), edu (təhsil).</li>
+  </ul>
+  <div class="tool"><div class="bar"><i></i><i></i><i></i><span>ip_ikilik.exe</span></div><div class="tb">
+    <div class="row"><div><label for="ipv">IP ünvan</label><input id="ipv" type="text" value="192.168.1.100" spellcheck="false"></div></div>
+    <div class="out" id="ipout"></div>
+  </div></div>
+  <div class="grid g2">
+    <div class="card"><b class="cy">Coğrafi domenlər</b><p>.az Azərbaycan, .tr Türkiyə, .ru Rusiya, .fr Fransa, .de Almaniya, .uk Britaniya, .ua Ukrayna, .ch İsveçrə, .ca Kanada, .cn Çin</p></div>
+    <div class="card"><b class="cy">Sahə domenləri</b><p>.edu təhsil, .com kommersiya, .org qeyri-kommersiya, .gov dövlət, .mil hərbi, .net şəbəkə agentlikləri, .int beynəlxalq, .biz biznes, .tech texnologiya</p></div>
+  </div>
+
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> Kitabda yalnız IPv4 (32 bit) göstərilir, veb üçün HTTP və e-poçt qəbulu üçün POP3.<br><span class="lb nw">TƏZƏ</span> IPv4 ünvanları tükənir; IPv6 128 bitdir. Veb saytların çoxu şifrələnmiş HTTPS ilə işləyir; e-poçt qəbulunda IMAP geniş yayılıb (POP3 də var).</div>
+  <h3>Protokollar</h3>
+  <p>Protokol kompüterlərin ünsiyyət qaydasıdır. İnternetin əsas protokolları <b>TCP/IP</b>-dir (1973–74, Robert Kan və Vint Serf).</p>
+  <div class="scroll"><table>
+    <tr><th>Qısaltma</th><th>Mənası</th></tr>
+    <tr><td>TCP</td><td>Verilənlərin ötürülməsinə nəzarət protokolu</td></tr>
+    <tr><td>IP</td><td>İnternet protokolu (ünvanlaşdırma)</td></tr>
+    <tr><td>HTTP</td><td>Hipermətnlərin ötürülməsi</td></tr>
+    <tr><td>FTP</td><td>Faylların ötürülməsi</td></tr>
+    <tr><td>SMTP</td><td>E-məktubların göndərilməsi</td></tr>
+    <tr><td>POP3</td><td>E-məktubların alınması</td></tr>
+    <tr><td>NNTP</td><td>Telekonfrans (Usenet)</td></tr>
+    <tr><td>WAP</td><td>Mobil telefonlarda simsiz əlaqə</td></tr>
+    <tr><td>DHCP</td><td>Dinamik IP ünvanların paylanması</td></tr>
+    <tr><td>UDP</td><td>İstifadəçi datagram protokolu (qısa mesajlar)</td></tr>
+    <tr><td>PPP</td><td>Nöqtədən-nöqtəyə əlaqə</td></tr>
+    <tr><td>ICMP, ARP, RARP</td><td>İdarəetmə mesajları, ünvan həlli, tərs ünvan həlli</td></tr>
+    <tr><td>IGP / EGP</td><td>Daxili / xarici şlüz protokolu</td></tr>
+  </table></div>
+
+  <h3>Elektron poçt</h3>
+  <p>Məktubu <b>SMTP</b> göndərir (poçt serverinə çatdırır), <b>POP3</b> qəbul edir. Ünvan: <code>istifadeci@domen.com</code>; <b>@</b> işarəsini 1972-də Rey Tomlinson istifadəyə verib. Məktub sahələri:</p>
+  <div class="scroll"><table>
+    <tr><th>Sahə</th><th>Mənası</th></tr>
+    <tr><td>From</td><td>Kimdən</td></tr>
+    <tr><td>To</td><td>Kimə</td></tr>
+    <tr><td>Cc</td><td>Nüsxə (başqalarına da görünür)</td></tr>
+    <tr><td>Bcc</td><td>Gizli nüsxə</td></tr>
+    <tr><td>Subject</td><td>Mövzu</td></tr>
+    <tr><td>Date</td><td>Göndərilmə tarixi</td></tr>
+    <tr><td>Reply to</td><td>Cavab ünvanı</td></tr>
+  </table></div>
+
+  <h3>Əsas terminlər</h3>
+  <ul>
+    <li><b>WWW</b> (ümumdünya hörümçək toru) — 1989–1990-cı illərdə yaradılıb; veb səhifələrə çıxışı təmin edən xidmətdir.</li>
+    <li><b>Veb-səhifə</b> HTML dilində yazılmış hipermətn resursudur; səhifələr toplusu <b>veb-sayt</b>, saytlar toplusu <b>veb-portal</b>.</li>
+    <li><b>Hiperlink</b> — başqa resursa keçid (kursor əl şəklinə çevrilir). <b>Hipermedia</b> — hipermətnin şəkil, səs, videoyla genişləndirilmiş forması. <b>Hosting</b> — saytın serverdə yerləşdirilməsi xidməti.</li>
+    <li><b>Simsiz vasitələr:</b> GPRS (~100 KB/s), EDGE, 3G, 4G, Wi-Fi, WiMax, Bluetooth.</li>
+    <li><b>Telnet</b> — uzaq kompüteri idarə etmək. <b>Usenet</b> — telekonfrans (NNTP). <b>Gopher</b> — WWW-dən əvvəlki axtarış sistemi.</li>
+    <li>İlk brauzer <b>Mosaic</b>, ilk axtarış sistemi <b>Archie</b>. Brauzerlər: Chrome, Opera, Firefox, Safari, Edge. Axtarış: Google, Yandex, Bing, Yahoo, Baidu.</li>
+    <li>Sosial şəbəkələr: Facebook, Instagram, Twitter, LinkedIn, WhatsApp, Telegram, YouTube. Çat: ICQ, mIRC, MSN Messenger.</li>
+  </ul>
+  <div class="oldn old"><span class="lb">KÖHNƏ</span> Internet Explorer artıq yoxdur (dəstək 2022-də bitib). Google+, MSN Messenger, Netscape, Mosaic, Gopher, Archie və Vkontakte-nin bu siyahıdakı rolu tarixi və ya zəifdir.<br><span class="lb nw">TƏZƏ</span> Microsoft Edge, Chrome, Firefox, Safari, Opera; axtarış üçün Google, Bing. Sosial şəbəkələr və mesencerlər tez dəyişir, bu siyahını mənbə kimi yox, nümunə kimi oxu.</div>
+</section>
+
+
+<section id="ehokumet" class="view" data-sec>
+  <div class="sh"><span class="n">12</span><h2>Elektron hökumət</h2></div>
+  <p><b>Elektron hökumət</b> müasir informasiya texnologiyalarından istifadə edərək dövlət qurumlarının vətəndaşlara, hüquqi və fiziki şəxslərə, xarici vətəndaşlara və vətəndaşlığı olmayan şəxslərə informasiya və elektron xidmət göstərməsidir. Məqsəd — dövlət qulluqçuları ilə vətəndaşlar arasında “məsafəni” azaltmaq, münasibətləri sadələşdirmək və şəffaflaşdırmaqdır.</p>
+  <h3>Üç komponent</h3>
+  <div class="grid g3">
+    <div class="card"><b class="cy">G2C</b><p>Government-to-Citizen: dövlət — vətəndaş</p></div>
+    <div class="card"><b class="cy">G2B</b><p>Government-to-Business: dövlət — özəl sektor</p></div>
+    <div class="card"><b class="cy">G2G</b><p>Government-to-Government: dövlət — dövlət</p></div>
+  </div>
+  <h3>Əsas prinsiplər</h3>
+  <ul>
+    <li>Qanunvericiliyin tələblərinə riayət, dövlət və milli maraqların qorunması.</li>
+    <li>Məlumatın tamlığı, həqiqiliyi, aktuallığı, təhlükəsizliyi və sadə, operativ əldə olunması.</li>
+    <li>Dövlət qurumları arasında səlahiyyət və məsuliyyət bölgüsü.</li>
+    <li>“<b>Bir pəncərə</b>” prinsipi: bütün e-xidmətlər vahid <b>Elektron hökumət portalında</b> cəmləşir.</li>
+  </ul>
+  <h3>Azərbaycanda</h3>
+  <ul>
+    <li>Hüquqi baza: “Elektron Azərbaycan” Dövlət Proqramı (2010–2012) və 23 may 2011-ci il Fərmanı.</li>
+    <li>Elektron imza üçün <b>Milli Sertifikasiya Xidmətləri Mərkəzi</b> yaradılıb; dövlət informasiya sistemləri arasında mübadilə infrastrukturu qurulub.</li>
+    <li><b>Elektron Hökumətin İnkişafı Mərkəzi</b> — əlaqələndirici qurum; istiqamətlər: elektronlaşdırılmış dövlət xidmətləri, e-viza, rəqəmsal ödəniş sistemləri.</li>
+  </ul>
+  <h3>Üstünlüklər</h3>
+  <div class="grid g3">
+    <div class="card"><b class="ok">Hökumət üçün</b><p>Səmərəlilik, büdcə qənaəti, vahid informasiya fəzası, şəffaf idarəetmə.</p></div>
+    <div class="card"><b class="ok">Vətəndaş üçün</b><p>İdarəçilikdə iştirak, sadə və çevik təmas, məhdud imkanlı şəxslərin xidmətlərə çıxışı.</p></div>
+    <div class="card"><b class="ok">Biznes üçün</b><p>Operativ əlaqə, xərclərin azalması, rəqabət qabiliyyəti və xarici bazarlara çıxış.</p></div>
+  </div>
+  <h3>Elektron dövlət</h3>
+  <p><b>E-dövlət</b> daha genişdir: icra orqanları (<b>e-hökumət</b>), qanunverici (<b>e-parlament</b>) və məhkəmə (<b>e-məhkəmə</b>) orqanlarını əhatə edir. Elektron hökumət e-dövlətin bir hissəsidir.</p>
+<div class="oldn chk"><span class="lb">YOXLA</span> Bu bölmədəki Dövlət Proqramı (2010–2012), 2011-ci il Fərmanı, qurumların adları və portalın quruluşu o dövrün vəziyyətidir və dəyişmiş ola bilər.<br><span class="lb nw">TƏZƏ</span> Hazırkı xidmətlərin siyahısını və qurumların adlarını rəsmi dövlət portalından yoxla. Cari rəqəmləri bu saytdan götürmə.</div>
+  </section>
+
+
+<!-- 10 DÜSTURLAR -->
+<section id="duzumler" class="view" data-sec>
+  <div class="sh"><span class="n">10</span><h2>Düsturlar və qaydalar</h2></div>
+  <div class="grid g2">
+    <div class="card"><h3>Vahidlər</h3>
+      <div class="formula">1 bayt = 8 bit</div>
+      <div class="formula">1 Kb = 1024 bayt = 2¹⁰ bayt</div>
+      <div class="formula">1 Mb = 2²⁰ bayt · 1 Gb = 2³⁰ bayt</div>
+      <div class="formula">böyük→kiçik: ×1024 · kiçik→böyük: ÷1024</div></div>
+    <div class="card"><h3>Mətn</h3>
+      <div class="formula">V = səhifə × sətir × simvol × kod</div>
+      <div class="formula">N = 2ⁿ (N simvol ⇒ n bit)</div>
+      <div class="formula">ASCII: 1 bayt · Unicode: 2 bayt</div></div>
+    <div class="card"><h3>Say sistemləri</h3>
+      <div class="formula">A₍ₚ₎ → 10: Σ rəqəm·pⁱ (i = 0,1,2…)</div>
+      <div class="formula">10 → p: p-yə bölürük, qalıqlar sondan</div>
+      <div class="formula">a⁰ = 1 · a¹ = a · aᵐ·aⁿ = aᵐ⁺ⁿ · aᵐ/aⁿ = aᵐ⁻ⁿ</div></div>
+    <div class="card"><h3>Qrafika və şəbəkə</h3>
+      <div class="formula">V (bit) = en × hündürlük × n</div>
+      <div class="formula">1 düym = 2,54 sm</div>
+      <div class="formula">Ötürmə vaxtı = həcm / sürət</div>
+      <div class="formula">bps = bod × bit</div>
+      <div class="formula">Klaster sayı = ⌈fayl / klaster⌉</div>
+      <div class="formula">IP: 4 bayt = 32 bit · MAC: 6 bayt = 48 bit</div>
+      <div class="formula">Diapazon: xana = (sətir sayı) × (sütun sayı)</div>
+      <div class="formula">Excel: 2²⁰ sətir · 2¹⁴ sütun · 2³⁴ xana</div></div>
+  </div>
+</section>
+
+<!-- TEST -->
+<section id="test" class="view" data-sec>
+  <div class="sh"><span class="n">11</span><h2>Öz-özünü yoxla</h2></div>
+  <div class="chips" id="chips"></div>
+  <div id="quiz"></div>
+  <div class="score"><span id="sc">Xal: 0 / 0</span><button id="rs" type="button">Yenidən</button></div>
+</section>
+
+<footer>&gt;_ informatika.exe</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- boot terminal ---------- */
+const bootLines=[
+ ["$ ","boot --subject informatika","cy"],
+ ["","[ OK ] CPU, RAM, ROM yoxlanılır (POST)","ok"],
+ ["","[ OK ] BIOS → əməliyyat sistemi → RAM (BOOT)","ok"],
+ ["","[ OK ] mövzu modulları yükləndi: 10","ok"],
+ ["$ ","hazır. Başla ↓","am"]
+];
+const boot=$('#boot');
+let reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function runBoot(i){
+  if(i>=bootLines.length){const c=document.createElement('span');c.className='cursor';boot.lastChild.appendChild(c);return;}
+  const [pre,txt,cls]=bootLines[i];
+  const d=document.createElement('div');d.className='ln';boot.appendChild(d);
+  const p=document.createElement('span');p.className='dim';p.textContent=pre;d.appendChild(p);
+  const t=document.createElement('span');t.className=cls;d.appendChild(t);
+  if(reduce){t.textContent=txt;runBoot(i+1);return;}
+  let k=0;(function tick(){t.textContent=txt.slice(0,++k);if(k<txt.length)setTimeout(tick,i===0?38:12);else setTimeout(()=>runBoot(i+1),160);})();
+})(0);
+
+/* ---------- helpers ---------- */
+const UNITS=[["bit",1/8],["bayt",1],["Kbayt",1024],["Mbayt",1048576],["Gbayt",1073741824],["Tbayt",1099511627776],["Pbayt",1125899906842624]];
+function fmt(x){
+  if(!isFinite(x))return "—";
+  if(x===0)return "0";
+  const a=Math.abs(x);
+  if(a>=1e15||a<1e-6)return x.toExponential(6);
+  let s=Number(x.toPrecision(12)).toString();
+  const [i,f]=s.split('.');
+  return i.replace(/\B(?=(\d{3})+(?!\d))/g," ")+(f?","+f:"");
+}
+function parseNum(s){return parseFloat(String(s).replace(/\s/g,'').replace(',','.'));}
+
+/* ---------- bayt çevirici ---------- */
+const bf=$('#bf'),bt=$('#bt');
+UNITS.forEach(([n],i)=>{bf.add(new Option(n,i));bt.add(new Option(n,i));});
+bf.value=3;bt.value=2;
+function calcBytes(){
+  const v=parseNum($('#bv').value);
+  const out=$('#bout');
+  if(isNaN(v)){out.innerHTML='<span class="err">Ədəd daxil et</span>';return;}
+  const f=UNITS[+bf.value], t=UNITS[+bt.value];
+  const r=v*f[1]/t[1];
+  out.innerHTML=`${fmt(v)} ${f[0]} = <b>${fmt(r)} ${t[0]}</b>`;
+}
+['bv','bf','bt'].forEach(id=>$('#'+id).addEventListener('input',calcBytes));calcBytes();
+
+/* ---------- mətn həcmi ---------- */
+function calcText(){
+  const p=+$('#tp').value,s=+$('#ts').value,c=+$('#tc').value,e=$('#te').value;
+  $('#tnw').style.display=e==='custom'?'':'none';
+  let bits,codeTxt;
+  if(e==='custom'){
+    const N=+$('#tn').value;
+    if(!(N>=2)){$('#tout').innerHTML='<span class="err">N ≥ 2 olmalıdır</span>';return;}
+    const n=Math.ceil(Math.log2(N));
+    bits=p*s*c*n;codeTxt=`N=${N} ⇒ n=${n} bit`;
+  }else{
+    const b=+e; bits=p*s*c*b*8; codeTxt=(b>=1?b+' bayt':'1 bit');
+  }
+  const bytes=bits/8, sym=p*s*c;
+  $('#tout').innerHTML=`Simvol sayı: ${fmt(sym)} · 1 simvol: ${codeTxt}<br>Həcm = <b>${fmt(bytes)} bayt</b> = ${fmt(bits)} bit = ${fmt(bytes/1024)} Kbayt`;
+}
+['tp','ts','tc','te','tn'].forEach(id=>$('#'+id).addEventListener('input',calcText));calcText();
+
+/* ---------- say sistemləri ---------- */
+const DIG="0123456789ABCDEF";
+function parseBase(str,b){
+  str=str.trim().toUpperCase();
+  if(!str)return null;
+  let v=0;
+  for(const ch of str){const d=DIG.indexOf(ch);if(d<0||d>=b)return null;v=v*b+d;if(v>Number.MAX_SAFE_INTEGER)return NaN;}
+  return v;
+}
+function toBase(n,b){if(n===0)return "0";let s="";while(n>0){s=DIG[n%b]+s;n=Math.floor(n/b);}return s;}
+function sub(n){return String(n).split('').map(c=>"₀₁₂₃₄₅₆₇₈₉"[c]).join('');}
+function sup(n){return String(n).split('').map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join('');}
+function calcBase(){
+  const f=+$('#nf').value,t=+$('#nt').value,out=$('#nout');
+  const raw=$('#nv').value;
+  const dec=parseBase(raw,f);
+  if(dec===null){out.innerHTML=`<span class="err">“${raw.trim().toUpperCase()}” ədədi ${f}-lik sistemdə yazıla bilməz (icazəli rəqəmlər: ${DIG.slice(0,f)})</span>`;return;}
+  if(isNaN(dec)){out.innerHTML='<span class="err">Ədəd çox böyükdür</span>';return;}
+  const src=raw.trim().toUpperCase();
+  let h='';
+  if(f!==10){
+    const ds=[...src];
+    const terms=ds.map((c,i)=>{const p=ds.length-1-i;return `${DIG.indexOf(c)}·${f}${sup(p)}`;});
+    const vals=ds.map((c,i)=>DIG.indexOf(c)*Math.pow(f,ds.length-1-i));
+    h+=`<div class="dim">${src}${sub(f)} → onluq:</div>${terms.join(' + ')}<br>= ${vals.join(' + ')} = <b>${dec}${sub(10)}</b><br>`;
+  }
+  if(t!==10){
+    h+=`<div class="dim" style="margin-top:8px">${dec}${sub(10)} → ${t}-lik (bölmə):</div>`;
+    let n=dec;const rems=[];
+    if(n===0)h+='0 : '+t+' = 0 (qalıq 0)<br>';
+    while(n>0){const q=Math.floor(n/t),r=n%t;h+=`${n} : ${t} = ${q} <span class="dim">(qalıq ${r}${r>9?' = '+DIG[r]:''})</span><br>`;rems.push(DIG[r]);n=q;}
+    h+=`Qalıqlar sondan: `;
+  }
+  h+=`<div style="margin-top:8px">${src}${sub(f)} = <b>${toBase(dec,t)}${sub(t)}</b></div>`;
+  h+=`<div class="dim" style="margin-top:6px">İkilik: ${toBase(dec,2)} · Səkkizlik: ${toBase(dec,8)} · Onluq: ${dec} · Onaltılıq: ${toBase(dec,16)}</div>`;
+  out.innerHTML=h;
+}
+['nv','nf','nt'].forEach(id=>$('#'+id).addEventListener('input',calcBase));calcBase();
+
+/* ---------- təsvir həcmi ---------- */
+function calcImg(){
+  const w=+$('#iw').value,h=+$('#ih').value,c=+$('#ic').value,out=$('#iout');
+  if(!(w>0&&h>0&&c>=2)){out.innerHTML='<span class="err">Düzgün qiymətlər daxil et</span>';return;}
+  const n=Math.ceil(Math.log2(c));
+  const exact=Number.isInteger(Math.log2(c));
+  const bits=w*h*n,bytes=bits/8;
+  out.innerHTML=`${fmt(c)} rəng ⇒ n = ${exact?'log₂':'⌈log₂'} ${c}${exact?'':'⌉'} = <b>${n} bit</b>/piksel${exact?'':' <span class="dim">(2ⁿ ≥ N şərti)</span>'}<br>`+
+   `Həcm = ${fmt(w)}×${fmt(h)}×${n} = ${fmt(bits)} bit = <b>${fmt(bytes)} bayt</b> = ${fmt(bytes/1024)} Kbayt = ${fmt(bytes/1048576)} Mbayt`;
+}
+['iw','ih','ic'].forEach(id=>$('#'+id).addEventListener('input',calcImg));calcImg();
+
+/* ---------- arxitektura ---------- */
+const ARCH={
+ iq:["İQ — İdarəetmə qurğusu","Əmrləri yaddaşdan alır, şərh edir və digər qurğuların işini koordinasiya edir. HMQ ilə birlikdə mikroprosessoru təşkil edir."],
+ hmq:["HMQ — Hesab-məntiq qurğusu","Hesab və məntiq əməliyyatlarını icra edir. İnformasiya registrlərdə ikilik kodda emal olunur."],
+ ram:["Əməli yaddaş (RAM)","Aktiv proqramları və verilənləri saxlayır. Müvəqqətidir, enerji kəsiləndə silinir. CPU ilə daim əlaqədədir. Ölçüsü MB, GB ilə ifadə olunur."],
+ rom:["Daimi yaddaş (ROM)","Enerjidən asılı deyil. BIOS və POST proqramlarını saxlayır. BIOS əməliyyat sistemini RAM-a yükləyir (BOOT)."],
+ bus:["Sistem interfeysi (şinlər)","Verilənləri, ünvanları və idarə siqnallarını qurğular arasında daşıyan naqillər yığımı. Sistem şini kimi ISA, EISA, PCI işlədilir."],
+ xyq:["XYQ — Xarici yaddaş","Məlumatı uzun müddət saxlayır: sərt disk, flash, CD/DVD. Enerjidən asılı deyil."],
+ dxq:["DXQ — Daxiletmə-xaricetmə","Klaviatura, siçan, monitor, printer və digər qurğular. Kontrollerlər və portlar vasitəsilə qoşulur."],
+ ip:["İP — İdarə pultu","Operatorun kompüterin işini idarə etdiyi və nəzarət etdiyi qurğu."]
+};
+function showArch(k){
+  $$('.blk').forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
+  const [t,d]=ARCH[k];
+  $('#archinfo').innerHTML=`<h4>${t}</h4><p>${d}</p>`;
+}
+$$('.blk').forEach(b=>{
+  b.addEventListener('click',()=>showArch(b.dataset.k));
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showArch(b.dataset.k);}});
+});
+
+/* ---------- test ---------- */
+const TOPICS={info:"İnformasiya",say:"Say sistemləri",ehm:"EHM",sistem:"Sistem quruluşu",alq:"Alqoritm",pt:"Proqram",os:"Əməliyyat sistemi",word:"Word",excel:"Excel",vb:"Verilənlər bazası",qrafika:"Qrafika",sebeke:"Şəbəkə",internet:"İnternet",ehokumet:"E-hökumət"};
+// [mövzu, sual, düzgün cavab, [səhv cavablar], izah]
+const BANK=[
+["info","İnformatika sözü hansı sözlərin birləşməsindən yaranıb?","İnformasiya və avtomatika",["İnformasiya və matematika","Kompüter və avtomatika","İnformasiya və texnika"],"Fransızlar bu terminlə avtomatlaşdırılmış informasiya emalını adlandırıblar."],
+["info","İnformatikanın üç əsas tərkib hissəsi hansılardır?","Hardware, Software, Brainware",["Hardware, Netware, Firmware","Software, Webware, Shareware","Input, Output, Process"],"Aparat, proqram və alqoritm təminatı."],
+["info","İnformasiyanın ən kiçik ölçü vahidi hansıdır?","Bit",["Bayt","Kbayt","Piksel"],"Bit ikilik rəqəmdir (0 və ya 1)."],
+["info","1 Kbayt neçə bayta bərabərdir?","1024",["1000","8","512"],"1 Kb = 2¹⁰ = 1024 bayt."],
+["info","4 Mbayt − 10 Kbayt = ?","4086 Kbayt",["3996 Kbayt","4087 Kbayt","4086 Mbayt"],"4 Mb = 4096 Kb, 4096 − 10 = 4086 Kb."],
+["info","2²³ bit hansına bərabərdir?","1 Mbayt",["1 Gbayt","1024 bit","2²³ Kbayt"],"2²³/2³ = 2²⁰ bayt = 1 Mbayt."],
+["info","3 Gbayt neçə Mbaytdır?","3072",["3000","1024","3096"],"3 · 1024 = 3072."],
+["info","“Kitab” sözü Unicode-da (2 bayt/simvol) neçə bayt tutur?","10",["5","8","20"],"5 simvol × 2 bayt = 10 bayt."],
+["info","ASCII-də “Əsli və Kərəm” neçə bayt tutur (boşluqlarla)?","13",["11","15","26"],"4+2+5 = 11 hərf və 2 boşluq = 13."],
+["info","Hər səhifədə 25 sətir, sətirdə 60 simvol, 3 səhifə (ASCII). Həcm?","4500 bayt",["1500 bayt","4500 Kb","9000 bayt"],"25·60·3 = 4500 simvol = 4500 bayt."],
+["info","Rəqəmsal (digital) informasiya necə informasiyadır?","Diskret (kəsilən)",["Kəsilməz","Yalnız səs","Analoq"],"Analoq kəsilməzdir, rəqəmsal diskretdir."],
+["say","101₂ onluq sistemdə neçədir?","5",["3","6","7"],"4 + 0 + 1 = 5."],
+["say","25₁₀ ikilik sistemdə necə yazılır?","11001",["10011","11010","10101"],"25 = 16+8+1."],
+["say","4D₁₆ onluq sistemdə neçədir?","77",["67","87","13"],"4·16 + 13 = 77."],
+["say","25₁₀ səkkizlik sistemdə necə yazılır?","31",["13","25","41"],"25 : 8 = 3 (qalıq 1) ⇒ 31₈."],
+["say","255₁₀ onaltılıq sistemdə necə yazılır?","FF",["EE","FE","1F"],"255 = 15·16 + 15."],
+["say","Onaltılıq sistemdə B rəqəmi onluqda neçədir?","11",["10","12","13"],"A=10, B=11, C=12, D=13, E=14, F=15."],
+["say","Hansı say sistemi mövqesizdir?","Roma",["Onluq","İkilik","Onaltılıq"],"Roma rəqəmində III-dəki hər I eyni qiymətdədir."],
+["say","10₁₆ onluqda neçədir?","16",["10","8","1"],"1·16 + 0 = 16."],
+["ehm","İlk universal kompüter ENIAC neçənci ildə yaradılıb?","1946",["1936","1956","1969"],"Müasir kompüter tarixi bu ildən sayılır."],
+["ehm","Dünyanın ilk proqramçısı kim sayılır?","Ada Lavleys",["Çarlz Bebbic","Con fon Neyman","Bill Qeyts"],"O, Bebbicin analitik maşını üzərində işləyib."],
+["ehm","1-ci nəsil kompüterlərin element bazası nədir?","Elektron lampalar",["Tranzistorlar","İnteqral sxemlər","Çox böyük inteqral sxemlər"],"1-ci nəsil lampalı idi."],
+["ehm","Tranzistor və diodlar hansı nəsildə işlədilib?","2-ci",["1-ci","3-cü","4-cü"],"Yarımkeçiricilər 2-ci nəsilin elementidir."],
+["ehm","Fərdi kompüterlər (PC) ilk dəfə hansı nəsildə yaranıb?","4-cü",["2-ci","3-cü","1-ci"],"Böyük və çox böyük inteqral sxemlər dövrü."],
+["ehm","Neyman prinsipinə görə proqram və verilənlər harada saxlanılır?","Eyni (vahid) yaddaşda",["Ayrı yaddaşlarda","Yalnız sərt diskdə","Yalnız ROM-da"],"Əmrlərə verilənlər kimi baxmaq olar."],
+["sistem","Dəyişən cərəyanı sabit cərəyana çevirən qurğu hansıdır?","Qida bloku",["Ana kart","Videokart","Kuller"],"Qurğular sabit cərəyanla işləyir."],
+["sistem","Mikroprosessor hansı iki hissədən ibarətdir?","İQ və HMQ",["RAM və ROM","XYQ və DXQ","CMOS və BIOS"],"İdarəetmə və hesab-məntiq qurğusu."],
+["sistem","Prosessorun sürəti nə ilə ölçülür?","Takt tezliyi",["Bayt sayı","Piksel sayı","Slot sayı"],"Vahidi MHz və GHz-dir."],
+["sistem","Enerji kəsiləndə hansı yaddaşın məzmunu silinir?","RAM",["ROM","Sərt disk","Flash"],"RAM müvəqqəti yaddaşdır."],
+["sistem","BIOS proqramı hansı yaddaşda saxlanılır?","ROM",["RAM","Keş","Sərt disk"],"ROM enerjidən asılı deyil."],
+["sistem","Saat və tarixi kompüter söndürüləndə hansı qurğu saxlayır?","CMOS",["RAM","HDD","Keş"],"Öz batareyası var."],
+["sistem","Keş yaddaş hansı qurğular arasında bufer rolu oynayır?","CPU və RAM",["RAM və sərt disk","CPU və monitor","ROM və CMOS"],"CPU RAM-dan sürətlidir."],
+["sistem","Şimal çipsetə hansı qurğular qoşulur?","RAM, CPU, videokart",["Portlar, slotlar","Klaviatura, siçan","Yalnız sərt disk"],"Ağır işləyən qurğular."],
+["sistem","25 kontaktlı paralel port hansıdır?","LPT",["COM","USB","PS/2"],"Printer və skaner üçün."],
+["sistem","BIOS-un əməliyyat sistemini RAM-a yükləməsi necə adlanır?","BOOT",["POST","FORMAT","SETUP"],"POST isə qurğuların yoxlanmasıdır."],
+["alq","Məsələnin kompüterdə həlli neçə mərhələdən ibarətdir?","6",["4","5","8"],"Qoyuluşdan nəticələrin təhlilinə qədər 6 mərhələ."],
+["alq","Alqoritmin ən əyani təsvir üsulu hansıdır?","Blok-sxem",["Nəqli","Psevdokod","Alqoritmik dil"],"Bloklar həndəsi fiqurlarla göstərilir."],
+["alq","Blok-sxemdə şərt (qərar) hansı fiqurla göstərilir?","Romb",["Düzbucaqlı","Paraleloqram","Oval"],"Romb şaxələnmə verir."],
+["alq","Alqoritmin hər addımının birqiymətli olması hansı xassədir?","Müəyyənlik",["Kütləvilik","Diskretlik","Nəticəvilik"],"Müəyyənlik (determinlik)."],
+["alq","Bir sinifdən olan bütün məsələlərə tətbiq olunması hansı xassədir?","Kütləvilik",["Müəyyənlik","Sonluluq","Diskretlik"],"Həmçinin hamı üçün anlaşıqlı olmalıdır."],
+["alq","Alqoritmin sonlu sayda addımdan sonra nəticə verməsi hansı xassədir?","Nəticəvilik (sonluluq)",["Müəyyənlik","Diskretlik","Kütləvilik"],"Diskretlik hər addımın sonlu olmasıdır."],
+["pt","Windows hansı proqram təminatı növünə aiddir?","Sistem",["Tətbiqi","Instrumental","Oyun"],"Əməliyyat sistemidir."],
+["pt","Kompilyator hansı proqram növünə aiddir?","Instrumental",["Sistem","Tətbiqi","Antivirus"],"Proqram yaratmaq üçün alətdir."],
+["pt","Excel-də düstur hansı işarə ilə başlayır?","=",["#","@","$"],"Məs. =SUM(A1:A5)."],
+["vb","Relyasiya cədvəlinin sütunu necə adlanır?","Sahə",["Yazı","Açar","Sətir"],"Sətir isə yazıdır."],
+["vb","Yazını birqiymətli müəyyən edən sahə necə adlanır?","Açar",["Sorğu","Hesabat","Forma"],"Məs. nömrə sahəsi."],
+["vb","Ağac quruluşlu verilənlər modeli hansıdır?","İyerarxik",["Relyasiya","Şəbəkə","Obyektyönümlü"],"Hər obyekt yuxarıdakı bir obyektə tabedir."],
+["vb","Ən geniş yayılan verilənlər modeli hansıdır?","Relyasiya",["İyerarxik","Şəbəkə","Obyektyönümlü"],"Əlaqəli cədvəllər şəklindədir."],
+["qrafika","128 rəngli rastr təsvirdə 1 piksel neçə bit tutur?","7",["8","6","128"],"128 = 2⁷."],
+["qrafika","256 rəngli təsvirdə 1 piksel neçə bit tutur?","8",["4","16","256"],"256 = 2⁸."],
+["qrafika","Böyüdəndə pikselləşmə hadisəsi hansı qrafikada baş verir?","Rastr",["Vektor","Üçölçülü","Heç birində"],"Vektor miqyaslananda keyfiyyət itmir."],
+["qrafika","1 düym neçə santimetrdir?","2,54",["2,45","10","1,24"],"1 düym = 2,54 sm."],
+["qrafika","Güclü sıxılma (təxminən 10 dəfə) verən format hansıdır?","JPG",["BMP","TIFF","PSD"],"Keyfiyyətin müəyyən itkisi ilə."],
+["qrafika","Ekran təsvirinin sıxlığı hansı vahidlə ölçülür?","ppi",["dpi","lpi","bit"],"dpi orijinal, lpi printer üçündür."],
+["qrafika","800×600 ölçülü, 2 rəngli təsvirin həcmi neçə baytdır?","60000",["480000","3750","600000"],"2 rəng ⇒ 1 bit; 800·600/8 = 60000."],
+["qrafika","Ekran üçün rəng modeli hansıdır?","RGB",["CMYK","Yalnız qara-ağ","BMP"],"CMYK çap üçündür."],
+["sebeke","Lokal şəbəkənin (LAN) əhatə dairəsi təxminən nə qədərdir?","1–2 km",["100 km","Bütün ölkə","Bütün dünya"],"Yaxın məsafəli qurğular üçün."],
+["sebeke","İlk kompüter şəbəkəsi hansı ildə yaranıb?","1969",["1946","1979","1989"],"Kaliforniya Universitetində."],
+["sebeke","DNS nə edir?","Sayt adını IP ünvana çevirir",["Virusları silir","Faylı sıxır","E-poçt göndərir"],"Ad ↔ IP uyğunluğu."],
+["sebeke","Veb səhifələr hansı protokolla ötürülür?","HTTP",["SMTP","FTP","POP3"],"HTTPS onun şifrələnmiş formasıdır."],
+["sebeke","E-poçtun göndərilməsi hansı protokolla aparılır?","SMTP",["HTTP","FTP","DNS"],"Qəbul üçün POP3 və IMAP."],
+["sebeke","OSI modeli neçə səviyyədən ibarətdir?","7",["4","5","9"],"Fizikidən tətbiq səviyyəsinə qədər."],
+["sebeke","IPv4 ünvanı neçə bitdir?","32",["16","64","128"],"4 bayt, hər biri 0–255."],
+["info","1 Gbayt neçə Kbayt edir?","2²⁰",["2¹⁰","2³⁰","1000"],"1 Gb = 1024 Mb = 1024·1024 Kb."],
+["info","16 bit neçə baytdır?","2",["1","4","16"],"16/8 = 2."],
+["info","2 Kbayt neçə bitdir?","16384",["2048","8192","16000"],"2·1024·8 = 16384."],
+["info","512 Mbayt + 512 Mbayt = ?","1 Gbayt",["1 Mbayt","1024 Gbayt","512 Gbayt"],"1024 Mb = 1 Gb."],
+["info","1 Tbayt neçə Gbaytdır?","1024",["1000","8","2²⁰"],"Hər pillə 1024."],
+["info","2³⁰ bayt hansına bərabərdir?","1 Gbayt",["1 Mbayt","1 Kbayt","1 Tbayt"],"2³⁰ = 1 Gb."],
+["info","3 Mbayt neçə Kbaytdır?","3072",["3000","1024","3096"],"3·1024."],
+["info","10 səhifə, səhifədə 40 sətir, sətirdə 50 simvol, Unicode. Həcm?","40000 bayt",["20000 bayt","400 000 bayt","4000 bayt"],"10·40·50 = 20000 simvol · 2 bayt = 40000."],
+["info","Əlifbada 32 simvol varsa, 1 simvol neçə bit tutur?","5",["4","6","32"],"32 = 2⁵."],
+["info","64 simvollu əlifbada 100 simvolluq mətn neçə bit tutur?","600",["64","100","800"],"64 = 2⁶, 6·100 = 600."],
+["info","8 Kbayt − 1024 bayt = ?","7 Kbayt",["8 Kbayt","6 Kbayt","7 bayt"],"1024 bayt = 1 Kb."],
+["info","256 Kbayt × 4 = ?","1 Mbayt",["512 Kbayt","4 Mbayt","1 Gbayt"],"1024 Kb = 1 Mb."],
+["info","2 Mbayt neçə bitdir?","2²⁴",["2²¹","2²³","2²⁰"],"2·2²⁰·2³ = 2²⁴."],
+["say","1000₂ onluqda neçədir?","8",["4","10","16"],"2³ = 8."],
+["say","111₂ onluqda neçədir?","7",["3","6","8"],"4+2+1."],
+["say","20₁₀ ikilik sistemdə?","10100",["10010","11000","10001"],"16+4."],
+["say","3F₁₆ onluqda neçədir?","63",["45","48","255"],"3·16+15."],
+["say","64₁₀ ikilik sistemdə?","1000000",["100000","10000000","111111"],"2⁶ = 64."],
+["say","77₈ onluqda neçədir?","63",["77","56","49"],"7·8+7."],
+["say","1F₁₆ onluqda neçədir?","31",["15","16","32"],"16+15."],
+["say","100₂ + 11₂ = ?","111₂",["101₂","1000₂","110₂"],"4+3 = 7 = 111₂."],
+["pt","Boot-sektora tətbiq olunan virus hansıdır?","Yükləmə virusu",["Fayl virusu","Şəbəkə virusu","Makrovirus"],"Yükləyici sektora yoluxur."],
+["pt","Faylları dəyişdirməyən virus növü hansıdır?","Kompanyon",["Parazit","Polimorf","Tələbə"],"Kompanyon fayl və sektorları dəyişmir."],
+["pt","Şəbəkədə yayılan virus alqoritmi hansıdır?","“Soxulcan” (worm)",["Parazit","Tələbə","Polimorf"],"Soxulcan şəbəkə üzrə yayılır."],
+["pt","Antivirus monitorlarını “aldadan” virus hansıdır?","Stels",["Kompanyon","Tələbə","Makro"],"“Görünməz” virus adlanır."],
+["pt","Rezident virus nə edir?","Rezident hissəsini əməli yaddaşda saxlayır",["Yalnız diskdə qalır","Faylı şifrələyir","Monitoru söndürür"],"Kompüter söndürülənə qədər yaddaşda qalır."],
+["pt","Təhlükəli əməliyyatları daim izləyən antivirus tipi?","Filtr (keşikçi)",["Detektor","Müfəttiş","İmmunizator"],"Rezident proqramdır."],
+["pt","Adinf proqramı hansı antivirus tipinə aiddir?","Müfəttiş",["Detektor","Filtr","Faq"],"İlkin və cari vəziyyəti müqayisə edir."],
+["pt","Arxivləşdirmə proqramına nümunə?","WinRAR",["Photoshop","Excel","Chrome"],"Həmçinin WinZip, 7-Zip."],
+["pt","Disk Defragmenter nə edir?","Faylın hissələrini ardıcıl klasterlərə yığır",["Virusları silir","Diski formatlayır","Faylı şifrələyir"],"Oxuma sürəti artır."],
+["pt","İlkin proqramı bütövlükdə maşın dilinə çevirən translyator?","Kompilyator",["İnterpretator","Driver","Utilit"],"İnterpretator isə operator-operator çevirir."],
+["pt","Assembler hansı dil sinfinə aiddir?","Aşağı səviyyəli (maşınyönlü)",["Yuxarı səviyyəli","Veb dili","Verilənlər bazası dili"],"Avtokod da belədir."],
+["pt","Norton Commander nədir?","ƏS örtüyü",["Antivirus","Arxivator","Brauzer"],"MS DOS üzərində qurulub."],
+["pt","Driver nə üçündür?","Qoşulan qurğu ilə kompüter arasında əlaqə üçün",["Virusları tapmaq","Faylı sıxmaq","Mətn yazmaq"],"Məs. printer driveri."],
+["pt","NotePad hansı proqram tipidir?","Mətn redaktoru",["Mətn prosessoru","Nəşriyyat sistemi","VBİS"],"Formatlaşdırma imkanı məhduddur."],
+["os","UNIX hansı ildə yaradılıb?","1969",["1946","1984","1995"],"Ken Tompson və Denis Ritçi."],
+["os","MS DOS-un xüsusiyyəti hansıdır?","Əmr sətirli, birməsələli, biristifadəçili",["Qrafik, çoxməsələli","Şəbəkə ƏS","Mobil ƏS"],"İnterfeysi primitivdir."],
+["os","İlk qrafik interfeysli sistem hansı sayılır?","Mac OS",["MS DOS","UNIX","OS/2"],"Apple, 1984."],
+["os","Windows-da fayl adı maksimum neçə simvol ola bilər?","255",["8","128","64"],"MS DOS-da 8.3 idi."],
+["os","Hansı simvol fayl adında işlənə bilməz?","?",["_","-","("],"Qadağan: / \\ \" * < > | : ?"],
+["os","docx genişlənməsi hansı proqrama aiddir?","Word",["Excel","PowerPoint","Access"],"Mətn sənədi."],
+["os","xlsx faylı nədir?","Elektron cədvəl",["Təqdimat","Mətn","Video"],"Excel faylı."],
+["os","pptx faylı nədir?","Təqdimat",["Cədvəl","Səs","Arxiv"],"PowerPoint."],
+["os","accdb genişlənməsi hansı faylın genişlənməsidir?","Verilənlər bazası",["Arxiv","Səs","Təsvir"],"Access."],
+["os","K*.doc maskası hansı faylları göstərir?","K ilə başlayan, genişlənməsi doc olanları",["Adında K olan bütün faylları","Üç hərfli faylları","K hərfi ilə bitən faylları"],"* istənilən sayda simvol."],
+["os","Qısayolun yaddaşda həcmi təxminən nə qədərdir?","1 Kb",["1 Mb","459 Mb","1 Gb"],"Qısayol obyektə keçiddir."],
+["os","H atributu nə deməkdir?","Gizli fayl",["Yalnız oxunan","Sistem faylı","Arxiv faylı"],"Hidden."],
+["os","Baş kataloq hansı simvolla göstərilir?","\\",["/","*",":"],"Baş kataloq silinə bilməz."],
+["os","FAT32-də klaster ünvanı neçə bitdir?","32",["16","64","8"],"Adından göründüyü kimi."],
+["os","NTFS-də susmaya görə klaster ölçüsü nə qədərdir?","4 Kb",["512 bayt","64 Kb","1 Mb"],"512 bayt–64 Kb arasında dəyişə bilər."],
+["os","Klaster 4 Kb, fayl 9 Kb. Faylın tutduğu yer?","12 Kbayt",["9 Kbayt","8 Kbayt","16 Kbayt"],"⌈9/4⌉ = 3 klaster."],
+["os","EFS nədir?","Şifrələmə fayl sistemi",["Fayl arxivi","Antivirus","Disk formatı"],"NTFS bölməsində işləyir."],
+["os","Windows 10-un təhsil müəssisələri üçün versiyası?","Education",["Home","Pro","Server"],"Enterprise imkanlarına malikdir."],
+["os","Açılışda qurğuları yoxlayan proqram?","POST",["BOOT","FAT","DOS"],"Sonra BIOS işə düşür."],
+["sebeke","Ulduz topologiyada ən zəif nöqtə hansıdır?","Mərkəzi qovşaq",["Hər hansı kliyent","Kabel rəngi","Klaviatura"],"O xarab olsa şəbəkə dayanır."],
+["sebeke","Toqquşma (conflict) hansı topologiyada olur?","Şin",["Halqa","Ulduz","Heç birində"],"Eyni anda iki kompüter göndərəndə."],
+["sebeke","Marker prinsipi hansı topologiyada işlənir?","Halqa",["Şin","Ulduz","Heç birində"],"Markeri tutan göndərir."],
+["sebeke","Hub OSI-nin hansı səviyyəsində işləyir?","Fiziki",["Kanal","Şəbəkə","Tətbiqi"],"Repeater də fiziki səviyyədədir."],
+["sebeke","Router OSI-nin hansı səviyyəsində işləyir?","Şəbəkə",["Fiziki","Kanal","Seans"],"Müxtəlif şəbəkələri birləşdirir."],
+["sebeke","Server-kliyent texnologiyasında server nədir?","Resursları paylayan kompüter",["Resursdan istifadə edən kompüter","Printer","Kabel"],"Kliyent isə istifadə edir."],
+["sebeke","UPS nə üçündür?","Fasiləsiz qida mənbəyi",["İnterneti sürətləndirmək","Virusları silmək","Ünvan vermək"],"Elektrik kəsiləndə məlumat itmir."],
+["sebeke","OSI modeli neçənci ildə yaradılıb?","1983",["1969","1946","1999"],"Beynəlxalq Standartlaşdırma İnstitutu."],
+["sebeke","Nəqliyyat səviyyəsinin əsas protokolu?","TCP",["IP","HTTP","SMTP"],"IP isə şəbəkə səviyyəsindədir."],
+["internet","Modem: 2800 bod, siqnalda 8 bit. Buraxılış qabiliyyəti?","22400 bps",["2808 bps","350 bps","16800 bps"],"2800·8."],
+["internet","IP ünvanın bir hissəsi hansı aralıqda dəyişir?","0–255",["0–99","1–256","0–1023"],"1 bayt = 8 bit."],
+["internet","MAC ünvan neçə bitdir?","48",["32","64","128"],"6 bayt."],
+["internet","Dinamik IP ünvanları hansı server təyin edir?","DHCP",["DNS","SMTP","FTP"],"Dynamic Host Configuration Protocol."],
+["internet","URL-də http nəyi göstərir?","İstifadə olunan protokolu",["Sayt adını","Fayl adını","Ölkəni"],"www xidməti, sonra sayt adı."],
+["internet","www.magistrol.edu.az ünvanında ən yüksək səviyyəli domen?","az",["edu","magistrol","www"],"Ölkə domenidir."],
+["internet","edu domeni nəyi bildirir?","Təhsil müəssisəsi",["Hərbi qurum","Dövlət qurumu","Kommersiya"],"gov dövlət, mil hərbi."],
+["internet","Elektron məktubu göndərən protokol?","SMTP",["POP3","FTP","DNS"],"POP3 qəbul edir."],
+["internet","Bcc sahəsi nə deməkdir?","Gizli nüsxə",["Mövzu","Cavab ünvanı","Tarix"],"Cc isə açıq nüsxədir."],
+["internet","İlk yaranan brauzer hansıdır?","Mosaic",["Chrome","Opera","Firefox"],"İlk axtarış sistemi isə Archie."],
+["internet","Fərdi simsiz şəbəkənin ən geniş yayılmış forması?","Bluetooth",["Ethernet","FDDI","Token Ring"],"WPAN."],
+["internet","Telnet nə üçündür?","Uzaq kompüteri idarə etmək",["E-poçt","Fayl arxivi","Saytın axtarışı"],"Uzaqdan terminal müraciəti."],
+["internet","Saytın serverdə yerləşdirilməsi xidməti?","Hosting",["Hiperlink","Domen","Brauzer"],"Fiziki yaddaşda yer ayırır."],
+["ehokumet","G2C nəyi bildirir?","Dövlət – vətəndaş",["Dövlət – biznes","Dövlət – dövlət","Vətəndaş – biznes"],"G2B biznes, G2G dövlət."],
+["ehokumet","E-xidmətlərin vahid portalda cəmləşdirilməsi prinsipi?","“Bir pəncərə”",["“Üç qapı”","“İki açar”","“Açıq kitab”"],"Elektron hökumət portalı."],
+["ehokumet","E-parlament hansı orqanı əhatə edir?","Qanunverici",["İcra","Məhkəmə","Bələdiyyə"],"E-məhkəmə məhkəmə orqanlarını."],
+["ehokumet","Elektron imzanın istifadəsi üçün yaradılan mərkəz?","Milli Sertifikasiya Xidmətləri Mərkəzi",["Rabitə Mərkəzi","Milli Kitabxana","Dövlət Arxivi"],"Elektron hökumətin infrastrukturunun hissəsidir."],
+["word","Word-də mətni qalın etmək üçün qısayol?","Ctrl+B",["Ctrl+I","Ctrl+U","Ctrl+K"],"I kursiv, U altından xətt."],
+["word","Mətni mərkəzə düzləndirən qısayol?","Ctrl+E",["Ctrl+L","Ctrl+R","Ctrl+J"],"L sola, R sağa, J enə."],
+["word","Ctrl+J nə edir?","Enə düzləndirir (Justify)",["Mərkəzə düzləndirir","Link əlavə edir","Axtarış açır"],"Justify."],
+["word","Ctrl+H hansı əmri açır?","Replace (əvəz et)",["Find","Go To","Save As"],"Find isə Ctrl+F."],
+["word","Save As üçün qısayol?","F12",["F7","F8","F9"],"Save isə Ctrl+S."],
+["word","Page Break (səhifəni bölmək) qısayolu?","Ctrl+Enter",["Shift+Enter","Alt+Enter","Ctrl+B"],"Mətni növbəti səhifəyə keçirir."],
+["word","Shift+Enter nə edir?","Abzas yaratmadan yeni sətir",["Yeni abzas","Yeni səhifə","Mətni silir"],"Yeni abzas isə Enter."],
+["word","Word 2019-un standart tab sayı?","9",["5","7","12"],"Home, Insert, Design, Layout, References, Mailings, Review, View, Help."],
+["word","Home tabında neçə qrup var?","5",["3","7","9"],"Clipboard, Font, Paragraph, Styles, Editing."],
+["word","Lent (Ribbon) ilk dəfə hansı versiyada işlənib?","Word 2007",["Word 97","Word 2003","Word 2019"],"2019-da təkmilləşdirilib."],
+["word","Word-də miqyasın maksimum həddi?","500%",["200%","400%","1000%"],"Minimum 10%, susmaya görə 100%."],
+["word","Word cədvəlində maksimum sütun sayı?","63",["16","256","16384"],"Excel-də isə 16384 sütun."],
+["word","Hiperlink əlavə etmə qısayolu?","Ctrl+K",["Ctrl+L","Ctrl+H","Ctrl+G"],"Ctrl+klik keçid edir."],
+["word","Orfoqrafiya və qrammatika yoxlaması üçün düymə?","F7",["F5","F8","F12"],"Thesaurus Shift+F7."],
+["word","Dəyişiklikləri izləmə (Track Changes) qısayolu?","Ctrl+Shift+E",["Ctrl+Shift+C","Ctrl+E","Alt+F8"],"Review tabındadır."],
+["word","Mündəricatı yeniləmək üçün düymə?","F9",["F2","F4","F12"],"References tabı."],
+["word","Düstur (Equation) əlavə etmə qısayolu?","Alt+=",["Alt+F8","Ctrl+=","Ctrl+K"],"Insert tabı."],
+["word","WordPad faylının genişlənməsi?","rtf",["docx","txt","dotx"],"Word şablonu isə dotx."],
+["word","Sənədin əvvəlinə keçmək üçün?","Ctrl+Home",["Ctrl+End","Ctrl+PgUp","Home"],"Sonuna Ctrl+End."],
+["word","F8 düyməsi 3 dəfə basılanda nə seçilir?","Cümlə",["Söz","Abzas","Bütün mətn"],"2× söz, 3× cümlə, 4× abzas, 5× hamısı."],
+["word","Macros (makroslar) qısayolu?","Alt+F8",["Ctrl+F8","F8","Alt+F4"],"View tabındadır."],
+["excel","Excel vərəqində neçə sətir var?","1 048 576",["65 536","16 384","1 000 000"],"2²⁰."],
+["excel","Excel vərəqində neçə sütun var?","16 384",["256","1 048 576","1024"],"2¹⁴, sonuncu XFD."],
+["excel","Sonuncu sütunun adı nədir?","XFD",["ZZZ","XZZ","IV"],"A…Z, AA…, XFD."],
+["excel","B3:F9 diapazonunda neçə xana var?","35",["30","45","42"],"7 sətir × 5 sütun."],
+["excel","A1:C4 diapazonunda neçə xana var?","12",["7","10","16"],"4·3."],
+["excel","=SUM(9,7) nəticəsi?","16",["63","2","97"],"9+7."],
+["excel","=POWER(5,2) nəticəsi?","25",["10","7","52"],"5²."],
+["excel","=FACT(4) nəticəsi?","24",["10","16","4"],"1·2·3·4."],
+["excel","=AVERAGE(5,6,7) nəticəsi?","6",["18","7","5"],"(5+6+7)/3."],
+["excel","=LEN(\"Excel\") nəticəsi?","5",["4","6","Excel"],"Simvol sayı."],
+["excel","=LEFT(\"Mükəmməl\",3) nəticəsi?","Mük",["məl","Müə","Mükə"],"Soldan 3 simvol."],
+["excel","COUNT və COUNTA fərqi nədir?","COUNT yalnız ədədləri, COUNTA bütün dolu xanaları sayır",["Eyni funksiyadırlar","COUNT mətni, COUNTA ədədi sayır","COUNTA yalnız boş xanaları sayır"],"COUNTA mətni də sayır."],
+["excel","#DIV/0! xətası nə vaxt yaranır?","0-a bölmədə",["Səhv funksiya adında","Mətnlə ədəd toplananda","Xana ünvanı silinəndə"],"#NAME? isə səhv ad."],
+["excel","#REF! xətasının səbəbi?","Mövcud olmayan xanaya istinad",["0-a bölmə","Səhv ad","Eni kiçik xana"],"Silinmiş xanaya müraciət."],
+["excel","#VALUE! xətasının səbəbi?","Mətnlə ədəd arasında hesablama",["0-a bölmə","Silinmiş xana","Eni kiçik xana"],"Tip uyğunsuzluğu."],
+["excel","Xanada ##### görünürsə səbəb?","Ədəd xananın eninə sığmır",["0-a bölmə","Düstur səhvdir","Vərəq qorunur"],"Sütunu genişləndirmək kifayətdir."],
+["excel","Mütləq ünvan hansıdır?","$C$7",["C7","$C7","C$7"],"Köçürəndə dəyişmir."],
+["excel","C3-dəki =A2+B1 düsturu D4-ə köçürülərsə nə olar?","=B3+C2",["=A2+B1","=B2+C1","=C4+D3"],"Sütun və sətir 1 vahid artır."],
+["excel","Vərəq adında maksimum neçə simvol ola bilər?","31",["8","64","255"],"Qadağan: : ? * / \\ [ ]"],
+["excel","Yeni vərəq əlavə etmə qısayolu?","Shift+F11",["Ctrl+N","F11","Alt+F11"],"Sheet2, Sheet3…"],
+["excel","Xana daxilində yeni sətrə keçmək üçün?","Alt+Enter",["Enter","Shift+Enter","Ctrl+Enter"],"Enter isə aşağı xanaya keçir."],
+["excel","Excel-də düstur hansı işarə ilə başlayır?","=",["+","#","@"],"Məs. =A1+B1."],
+["excel","PivotTable nə üçündür?","Mürəkkəb verilənləri xülasə etmək",["Şəkil əlavə etmək","Mətni tərcümə etmək","Faylı sıxmaq"],"Insert → Tables."],
+["excel","Sparklines nədir?","Xana daxilində mini qrafiklər",["Xəta kodları","Düstur növləri","Vərəq növləri"],"Insert tabında."],
+["excel","Excel-də miqyasın maksimum həddi?","400%",["100%","500%","1000%"],"Minimum 10%."],
+["vb","Access bazasının genişlənməsi?","accdb",["docx","xlsx","pptx"],"Köhnə versiya: mdb."],
+["vb","Access-də verilənlərin saxlandığı obyekt?","Table (cədvəl)",["Query","Report","Macro"],"Digər obyektlər cədvəl üzərində qurulur."],
+["vb","Access-də hesabat (Report) nə üçündür?","Verilənləri çap üçün təqdim etmək",["Verilənləri daxil etmək","Makro yazmaq","Cədvəl yaratmaq"],"Daxiletmə formanın işidir."],
+["vb","Access sorğu ustasının neçə variantı var?","4",["2","3","6"],"Simple, Crosstab, Find Duplicates, Find Unmatched."],
+["vb","Access cədvəlində maksimum neçə sahə ola bilər?","255",["64","128","1024"],"Ad isə ≤64 simvol."],
+["vb","Short Text sahəsində maksimum simvol sayı?","255",["64","128","1024"],"Böyük mətn üçün Long Text."],
+["vb","Long Text sahəsi köhnə versiyada nə adlanırdı?","Memo",["OLE","Currency","AutoNumber"],"Böyük mətn üçündür."],
+["vb","Hansı rejimdə sahə tipləri təyin edilir?","Design view",["Report view","Print Preview","Form view"],"Datasheet view-da verilənlər daxil edilir."],
+["os","WordPad faylının genişlənməsi nədir?","rtf",["docx","txt","pdf"],"Word-dən zəif mətn redaktorudur."],
+["os","Ekranın şəklini çəkmək üçün Windows proqramı?","Snipping Tool",["Narrator","Media Player","Magnifier"],"Ekranın bir hissəsini kəsib saxlayır."],
+["qrafika","RGB modeli əsasən harada işlədilir?","Ekranda (monitor, televizor)",["Kağız çapında","Yalnız vektor qrafikada","Yalnız arxivlərdə"],"RGB işıq qarışığıdır, ekran üçündür; çap üçün CMYK işlənir."],
+["qrafika","CMYK-da K hərfi nəyi bildirir?","Qara rəngi",["Kvadratı","Kodu","Kilobaytı"],"Üç boyanın qarışığı təmiz qara vermir, ona görə qara ayrıca əlavə olunur."],
+["qrafika","1 pikselə 24 bit ayrılıbsa rəng sayı neçədir?","16 777 216",["65 536","256","1 048 576"],"2²⁴ = 16 777 216 (True Color)."],
+["qrafika","Hansı təsvir miqyaslananda keyfiyyətini itirmir?","Vektor",["Rastr","Hamısı itirir","BMP"],"Vektor təsvir düsturlarla qurulur, böyüdükdə yenidən hesablanır."],
+["qrafika","256 rəngli 100×100 təsvirin həcmi neçə baytdır?","10 000",["80 000","25 600","100 000"],"256 = 2⁸ ⇒ 8 bit = 1 bayt/piksel; 100×100×1 = 10 000 bayt."],
+["qrafika","Paint-də Shift basılı saxlayıb düzbucaqlı çəkəndə nə alınır?","Kvadrat",["Üçbucaq","Çevrə","Heç nə dəyişmir"],"Shift tərəfləri bərabər edir; çevrədə dairə, ellipsdə dairə alınır."],
+["qrafika","Fill (Doldurma) aləti qapalı olmayan sahədə nə edir?","Rəng bütün təsvirə yayılır",["Heç nə","Xətti bağlayır","Təsviri silir"],"Rəng sızıntısı sərhəd açıq olduqda baş verir."],
+["qrafika","Hansı format GIF-ə yaxın pulsuz formatdır?","PNG",["BMP","TIFF","PSD"],"PNG internet üçün yaradılıb və itkisiz sıxır."],
+];
+$('#qn').textContent=BANK.length;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let cur='all',score=0,answered=0,total=0;
+function buildQuiz(){
+  score=0;answered=0;
+  const list=shuffle(BANK.filter(q=>cur==='all'||q[0]===cur));
+  total=list.length;
+  const box=$('#quiz');box.innerHTML='';
+  list.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    const t=document.createElement('div');t.className='t';t.textContent=(qi+1)+'. '+q[1];d.appendChild(t);
+    const o=document.createElement('div');o.className='opts';
+    shuffle([q[2]].concat(q[3])).forEach(txt=>{
+      const b=document.createElement('button');b.type='button';b.textContent=txt;
+      b.addEventListener('click',()=>{
+        if(d.classList.contains('done'))return;
+        d.classList.add('done');answered++;
+        [...o.children].forEach(x=>{if(x.textContent===q[2])x.classList.add('right');});
+        if(txt===q[2])score++;else b.classList.add('wrong');
+        updScore();
+      });
+      o.appendChild(b);
+    });
+    d.appendChild(o);
+    const e=document.createElement('div');e.className='exp';e.textContent='İzah: '+q[4];d.appendChild(e);
+    box.appendChild(d);
+  });
+  updScore();
+}
+function updScore(){$('#sc').textContent=`Xal: ${score} / ${total}`+(answered===total&&total?' · bitdi':'');}
+const chips=$('#chips');
+[['all','Hamısı']].concat(Object.entries(TOPICS)).forEach(([k,n])=>{
+  const b=document.createElement('button');b.type='button';b.className='chip'+(k==='all'?' on':'');b.textContent=n;
+  b.addEventListener('click',()=>{cur=k;$$('.chip').forEach(c=>c.classList.toggle('on',c===b));buildQuiz();});
+  chips.appendChild(b);
+});
+$('#rs').addEventListener('click',buildQuiz);buildQuiz();
+
+/* ---------- bit/bayt klaviatura hesablayıcısı ---------- */
+const UMAP={bit:1/8,bayt:1,b:1,kb:1024,kbayt:1024,mb:1048576,mbayt:1048576,gb:1073741824,gbayt:1073741824,tb:1099511627776,tbayt:1099511627776,pb:1125899906842624};
+function evalExpr(src){
+  const s=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\s+/g,' ').trim();
+  const tk=[];let i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(c===' '){i++;continue;}
+    let m=/^\d+(?:[.,]\d+)?/.exec(s.slice(i));
+    if(m){tk.push({t:'n',v:parseFloat(m[0].replace(',','.'))});i+=m[0].length;continue;}
+    m=/^[A-Za-zƏəİıÖöÜüŞşÇçĞğ]+/.exec(s.slice(i));
+    if(m){const u=m[0].toLowerCase();if(!(u in UMAP))throw new Error('Naməlum vahid: '+m[0]);tk.push({t:'u',v:u});i+=m[0].length;continue;}
+    if('+-*/^()'.includes(c)){tk.push({t:c});i++;continue;}
+    throw new Error('Yanlış simvol: '+c);
+  }
+  let k=0;const peek=()=>tk[k],next=()=>tk[k++];
+  // dəyər: {v, u:true/false} (u — vahidlidir, v bayt ilə)
+  function atomUnit(x){ // sonrakı token vahiddirsə tətbiq et
+    if(peek()&&peek().t==='u'){if(x.u)throw new Error('İki vahid');const u=next().v;return {v:x.v*UMAP[u],u:true};}
+    return x;
+  }
+  function primary(){
+    const t=next();
+    if(!t)throw new Error('İfadə yarımçıqdır');
+    if(t.t==='n')return {v:t.v,u:false};
+    if(t.t==='(' ){const r=expr();if(!peek()||peek().t!==')')throw new Error('Mötərizə bağlanmayıb');next();return r;}
+    if(t.t==='-'){const r=primary();return {v:-r.v,u:r.u};}
+    throw new Error('Gözlənilməz işarə');
+  }
+  function powBase(){
+    let b=primary();
+    if(peek()&&peek().t==='^'){next();const e=powBase();if(b.u||e.u)throw new Error('Qüvvət yalnız ədədlər üçündür');b={v:Math.pow(b.v,e.v),u:false};}
+    return b;
+  }
+  function power(){return atomUnit(powBase());}
+  function term(){
+    let a=power();
+    while(peek()&&(peek().t==='*'||peek().t==='/')){
+      const op=next().t,b=power();
+      if(op==='*'){if(a.u&&b.u)throw new Error('Vahid×vahid mənasızdır');a={v:a.v*b.v,u:a.u||b.u};}
+      else{ if(!a.u&&b.u)throw new Error('Ədəd÷vahid mənasızdır'); a={v:a.v/b.v,u:a.u&&!b.u};}
+    }
+    return a;
+  }
+  function expr(){
+    let a=term();
+    while(peek()&&(peek().t==='+'||peek().t==='-')){
+      const op=next().t,b=term();
+      if(a.u!==b.u)throw new Error('Vahidli və vahidsiz kəmiyyət toplanmaz');
+      a={v:op==='+'?a.v+b.v:a.v-b.v,u:a.u};
+    }
+    return a;
+  }
+  const r=expr();if(k<tk.length)throw new Error('Artıq işarə');return r;
+}
+function calcKeypad(){
+  const out=$('#kxout');
+  try{
+    const r=evalExpr($('#kx').value);
+    if(!r.u){out.innerHTML=`Nəticə: <b>${fmt(r.v)}</b> <span class="dim">(vahidsiz ədəd)</span>`;return;}
+    const rows=[['bit',1/8],['bayt',1],['Kbayt',1024],['Mbayt',1048576],['Gbayt',1073741824],['Tbayt',1099511627776]];
+    let best=1;rows.forEach((x,i)=>{if(i>0&&Math.abs(r.v)/x[1]>=1)best=i;});
+    out.innerHTML=`Nəticə: <b>${fmt(r.v/rows[best][1])} ${rows[best][0]}</b><div class="dim" style="margin-top:6px">`+rows.map(x=>`${fmt(r.v/x[1])} ${x[0]}`).join(' · ')+'</div>';
+  }catch(e){out.innerHTML='<span class="err">'+e.message+'</span>';}
+}
+(function(){
+  const keys=['7','8','9','÷','(',')', '4','5','6','×','^','⌫', '1','2','3','−','C','=', '0',',','+'];
+  const units=['bit','bayt','Kb','Mb','Gb','Tb'];
+  const box=$('#keys');
+  keys.concat(units).forEach(k=>{
+    const b=document.createElement('button');b.type='button';b.textContent=k;
+    if(units.includes(k))b.className='u';
+    if(k==='=')b.className='eq';
+    b.addEventListener('click',()=>{
+      const inp=$('#kx');
+      if(k==='C')inp.value='';
+      else if(k==='⌫')inp.value=inp.value.slice(0,-1);
+      else if(k!=='=')inp.value+=units.includes(k)?(' '+k):k;
+      calcKeypad();
+    });
+    box.appendChild(b);
+  });
+  $('#kx').addEventListener('input',calcKeypad);calcKeypad();
+})();
+
+/* ---------- klaster ---------- */
+function calcCluster(){
+  const f=parseNum($('#kf').value)*(+$('#kfu').value),c=parseNum($('#kc').value)*1024,o=$('#kout');
+  if(!(f>0&&c>0)){o.innerHTML='<span class="err">Müsbət ədəd daxil et</span>';return;}
+  const n=Math.ceil(f/c),a=n*c;
+  o.innerHTML=`Klaster sayı = ⌈${fmt(f)} / ${fmt(c)}⌉ = <b>${n}</b><br>Ayrılan yer = ${n} × ${fmt(c/1024)} Kb = <b>${fmt(a/1024)} Kbayt</b> <span class="dim">(itki: ${fmt((a-f)/1024)} Kb)</span>`;
+}
+['kf','kfu','kc'].forEach(id=>$('#'+id).addEventListener('input',calcCluster));calcCluster();
+
+/* ---------- modem ---------- */
+function calcModem(){
+  const bod=+$('#mb').value,bit=+$('#mbt').value,fs=+$('#mfs').value,sp=+$('#mfv').value,o=$('#mout');
+  let h=`Buraxılış qabiliyyəti = ${fmt(bod)} × ${fmt(bit)} = <b>${fmt(bod*bit)} bps</b>`;
+  if(sp>0&&fs>=0){const sec=fs*8/sp;h+=`<br>${fmt(fs)} Mbayt fayl ${fmt(sp)} Mbit/s sürətlə: ${fmt(fs)}·8 / ${fmt(sp)} = <b>${fmt(sec)} saniyə</b>`;}
+  o.innerHTML=h;
+}
+['mb','mbt','mfs','mfv'].forEach(id=>$('#'+id).addEventListener('input',calcModem));calcModem();
+
+/* ---------- IP ---------- */
+function calcIP(){
+  const v=$('#ipv').value.trim(),o=$('#ipout');
+  const parts=v.split('.');
+  if(parts.length!==4||parts.some(p=>!/^\d{1,3}$/.test(p)||+p>255)){o.innerHTML='<span class="err">IPv4: 4 hissə, hər biri 0–255 (məs. 192.168.1.1)</span>';return;}
+  const bin=parts.map(p=>(+p).toString(2).padStart(8,'0'));
+  o.innerHTML=bin.join(' . ')+`<br><span class="dim">4 oktet × 8 bit = 32 bit = 4 bayt</span>`;
+}
+$('#ipv').addEventListener('input',calcIP);calcIP();
+
+/* ---------- Excel diapazon ---------- */
+function colNum(s){let n=0;for(const c of s)n=n*26+(c.charCodeAt(0)-64);return n;}
+function calcRange(){
+  const o=$('#rgout'),v=$('#rg').value.trim().toUpperCase().replace(/\s/g,'');
+  const m=/^([A-Z]{1,3})(\d{1,7})(?::([A-Z]{1,3})(\d{1,7}))?$/.exec(v);
+  if(!m){o.innerHTML='<span class="err">Nümunə: B3:F9 və ya K8</span>';return;}
+  const c1=colNum(m[1]),r1=+m[2],c2=m[3]?colNum(m[3]):c1,r2=m[4]?+m[4]:r1;
+  if(Math.max(c1,c2)>16384||Math.max(r1,r2)>1048576||r1<1||r2<1){o.innerHTML='<span class="err">Excel-də maksimum XFD (16384 sütun) və 1048576 sətir var</span>';return;}
+  const rows=Math.abs(r2-r1)+1,cols=Math.abs(c2-c1)+1;
+  o.innerHTML=`Sətir: |${r2}−${r1}|+1 = <b>${rows}</b><br>Sütun: |${c2}−${c1}|+1 = <b>${cols}</b><br>Xana sayı = ${rows}·${cols} = <b>${fmt(rows*cols)}</b>`;
+}
+$('#rg').addEventListener('input',calcRange);calcRange();
+
+/* ---------- görünüşlər (ana səhifə + pəncərələr) ---------- */
+const ORDER=[["info","İnformasiya","Xassələr, növlər, bayt vahidləri, ASCII/Unicode, hesablayıcılar"],
+["say","Say sistemləri","İkilik, səkkizlik, onaltılıq çevirmələri"],
+["ehm","EHM-in inkişafı","Nəsillər, ENIAC, Neyman prinsipləri, şəkillər"],
+["sistem","Kompüterin sistem quruluşu","İnteraktiv sxem, ana kart, portlar"],
+["alq","Alqoritmlər","Xassələr, təsvir üsulları, blok-sxem"],
+["pt","Proqram təminatı","Sistem, tətbiqi, instrumental; virus və antivirus"],
+["os","Əməliyyat sistemləri və fayllar","ƏS ailələri, fayl sistemləri, klaster, Windows 10"],
+["word","MS Word","Lent, tablar, qısayol düymələri, cədvəl"],
+["excel","MS Excel","Xana, ünvanlar, funksiyalar, xəta kodları"],
+["vb","Verilənlər bazası və Access","Modellər, Access obyektləri, sahə tipləri"],
+["qrafika","Kompüter qrafikası","Rastr, vektor, formatlar, həcm hesabı"],
+["sebeke","Kompüter şəbəkələri","LAN/WAN, avadanlıq, topologiya, OSI"],
+["internet","İnternet","IP, MAC, DNS, protokollar, e-poçt, terminlər"],
+["ehokumet","Elektron hökumət","G2C, G2B, G2G, prinsiplər, üstünlüklər"],
+["duzumler","Düsturlar","Bütün əsas düsturlar bir yerdə"],
+["test","Test","Mövzular üzrə sual bankı"]];
+const topics=$('#topics');
+ORDER.forEach(([id,t,d],i)=>{
+  const a=document.createElement('button');a.type='button';a.className='topic';
+  a.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><div><b></b><span></span></div><span class="go">›</span>`;
+  a.querySelector('b').textContent=t;a.querySelector('div span').textContent=d;
+  a.addEventListener('click',()=>{location.hash=id;});
+  topics.appendChild(a);
+});
+// hər bölməni pəncərə çərçivəsinə sal
+ORDER.forEach(([id,t],i)=>{
+  const s=document.getElementById(id);if(!s)return;const nn=s.querySelector('.sh .n');if(nn)nn.textContent=String(i+1).padStart(2,'0');
+  const win=document.createElement('div');win.className='win';
+  win.innerHTML=`<div class="wbar"><i></i><i></i><i></i><span>${id}.exe — ${t}</span></div><div class="wbody"></div>`;
+  const body=win.querySelector('.wbody');
+  while(s.firstChild)body.appendChild(s.firstChild);
+  const back=document.createElement('button');back.type='button';back.textContent='‹ Ana səhifə';back.style.marginTop='14px';
+  back.addEventListener('click',()=>{location.hash='home';});
+  body.insertBefore(back,body.firstChild);
+  const pn=document.createElement('div');pn.className='pn';
+  const prev=ORDER[i-1],next=ORDER[i+1];
+  const mk=(lab,tgt)=>{const b=document.createElement('button');b.type='button';b.textContent=lab;b.addEventListener('click',()=>{location.hash=tgt;});return b;};
+  pn.appendChild(prev?mk('‹ '+prev[1],prev[0]):mk('‹ Ana səhifə','home'));
+  if(next)pn.appendChild(mk(next[1]+' ›',next[0]));
+  body.appendChild(pn);
+  s.appendChild(win);
+});
+const links=$$('nav a');
+function route(){
+  let id=(location.hash||'#home').slice(1);
+  if(!document.getElementById(id)||!document.getElementById(id).classList.contains('view'))id='home';
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+  links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'});});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+
+/* ---------- tema və rejim ---------- */
+const root=document.documentElement;
+function applyTheme(t,m){
+  root.dataset.theme=t;root.dataset.mode=m;
+  $$('.dot').forEach(d=>d.classList.toggle('on',d.dataset.t===t));
+  $('#mode').textContent=m==='light'?'☾':'☀';
+  try{localStorage.setItem('inf-theme',t+'|'+m);}catch(e){}
+}
+let th='green',md='dark';
+try{const s=(localStorage.getItem('inf-theme')||'').split('|');if(s[0])th=s[0];if(s[1])md=s[1];}catch(e){}
+applyTheme(th,md);
+$$('.dot').forEach(d=>d.addEventListener('click',()=>{th=d.dataset.t;applyTheme(th,md);}));
+$('#mode').addEventListener('click',()=>{md=md==='dark'?'light':'dark';applyTheme(th,md);});
+})();
+</script>
+</body>
+</html>
